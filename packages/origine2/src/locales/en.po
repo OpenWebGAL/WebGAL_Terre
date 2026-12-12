@@ -425,6 +425,9 @@ msgstr "Last modified"
 msgid "修改游戏图标"
 msgstr "Change game icon"
 
+msgid "修改预设"
+msgstr ""
+
 msgid "修改颜色"
 msgstr "Edit Color"
 
@@ -595,6 +598,9 @@ msgstr "Create new template"
 
 msgid "创建新游戏"
 msgstr "Create new game"
+
+msgid "初始状态"
+msgstr ""
 
 msgid "删除"
 msgstr "Delete"
@@ -823,6 +829,9 @@ msgstr "Pin popup"
 
 msgid "图像"
 msgstr "Image"
+
+msgid "图层"
+msgstr ""
 
 msgid "图层组合"
 msgstr "Layer combination"
@@ -1415,6 +1424,9 @@ msgstr "Prompt button text"
 msgid "搜索选项"
 msgstr "Search options"
 
+msgid "撤销"
+msgstr ""
+
 msgid "播放"
 msgstr "Play"
 
@@ -1610,6 +1622,9 @@ msgstr "Rotation(radian)"
 msgid "旋转（角度）"
 msgstr "Rotation(angle)"
 
+msgid "旋转图层"
+msgstr ""
+
 msgid "无"
 msgstr "None"
 
@@ -1720,6 +1735,9 @@ msgstr "Replace UI style tags"
 
 msgid "替换同目标动画"
 msgstr "Replace animation on same target"
+
+msgid "替换素材"
+msgstr ""
 
 msgid "未命名模板"
 msgstr "Unnamed Template"
@@ -2225,6 +2243,9 @@ msgstr "Disabled style"
 msgid "移动到回收站失败"
 msgstr "Failed to move to Trash"
 
+msgid "移动图层"
+msgstr ""
+
 msgid "移除属性"
 msgstr "Remove property"
 
@@ -2371,6 +2392,9 @@ msgstr "Scale"
 
 msgid "缩放（Ctrl + 滚轮）"
 msgstr "Zoom (Ctrl + Scroll)"
+
+msgid "缩放图层"
+msgstr ""
 
 msgid "网格视图"
 msgstr "Grid view"
@@ -2537,6 +2561,9 @@ msgstr "Corner avatar"
 msgid "解锁名称"
 msgstr "Unlock name"
 
+msgid "解锁图层"
+msgstr ""
+
 msgid "解锁成就"
 msgstr "Unlock Achievement"
 
@@ -2617,6 +2644,12 @@ msgstr "Load Screen"
 
 msgid "调整前景图片"
 msgstr "Resize foreground image"
+
+msgid "调整图层顺序"
+msgstr ""
+
+msgid "调整画布大小"
+msgstr ""
 
 msgid "调整背景图片"
 msgstr "Resize background image"
@@ -2876,14 +2909,23 @@ msgstr "Configure template"
 msgid "配置目录"
 msgstr "Config directory"
 
+msgid "重做"
+msgstr ""
+
 msgid "重命名"
 msgstr "Rename"
+
+msgid "重命名图层"
+msgstr ""
 
 msgid "重命名模板目录"
 msgstr "Rename template directory"
 
 msgid "重命名游戏目录"
 msgstr "Rename game directory"
+
+msgid "重命名预设"
+msgstr ""
 
 msgid "重置旋转"
 msgstr "Reset rotation"
@@ -2914,6 +2956,9 @@ msgstr "Appreciation Asset File"
 
 msgid "鉴赏音乐"
 msgstr "Appreciation Music"
+
+msgid "锁定图层"
+msgstr ""
 
 msgid "长效"
 msgstr "Long-lived"

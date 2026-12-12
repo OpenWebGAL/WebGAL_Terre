@@ -425,6 +425,9 @@ msgstr "修改时间"
 msgid "修改游戏图标"
 msgstr "修改游戏图标"
 
+msgid "修改预设"
+msgstr "修改预设"
+
 msgid "修改颜色"
 msgstr "修改颜色"
 
@@ -595,6 +598,9 @@ msgstr "创建新模板"
 
 msgid "创建新游戏"
 msgstr "创建新游戏"
+
+msgid "初始状态"
+msgstr "初始状态"
 
 msgid "删除"
 msgstr "删除"
@@ -823,6 +829,9 @@ msgstr "固定弹窗"
 
 msgid "图像"
 msgstr "图像"
+
+msgid "图层"
+msgstr "图层"
 
 msgid "图层组合"
 msgstr "图层组合"
@@ -1415,6 +1424,9 @@ msgstr "提示按钮文本"
 msgid "搜索选项"
 msgstr "搜索选项"
 
+msgid "撤销"
+msgstr "撤销"
+
 msgid "播放"
 msgstr "播放"
 
@@ -1610,6 +1622,9 @@ msgstr "旋转（弧度）"
 msgid "旋转（角度）"
 msgstr "旋转（角度）"
 
+msgid "旋转图层"
+msgstr "旋转图层"
+
 msgid "无"
 msgstr "无"
 
@@ -1720,6 +1735,9 @@ msgstr "替换 UI 样式标签"
 
 msgid "替换同目标动画"
 msgstr "替换同目标动画"
+
+msgid "替换素材"
+msgstr "替换素材"
 
 msgid "未命名模板"
 msgstr "未命名模板"
@@ -2225,6 +2243,9 @@ msgstr "禁用样式"
 msgid "移动到回收站失败"
 msgstr "移动到回收站失败"
 
+msgid "移动图层"
+msgstr "移动图层"
+
 msgid "移除属性"
 msgstr "移除属性"
 
@@ -2371,6 +2392,9 @@ msgstr "缩放"
 
 msgid "缩放（Ctrl + 滚轮）"
 msgstr "缩放（Ctrl + 滚轮）"
+
+msgid "缩放图层"
+msgstr "缩放图层"
 
 msgid "网格视图"
 msgstr "网格视图"
@@ -2537,6 +2561,9 @@ msgstr "角落头像"
 msgid "解锁名称"
 msgstr "解锁名称"
 
+msgid "解锁图层"
+msgstr "解锁图层"
+
 msgid "解锁成就"
 msgstr "解锁成就"
 
@@ -2617,6 +2644,12 @@ msgstr "读档界面"
 
 msgid "调整前景图片"
 msgstr "调整前景图片"
+
+msgid "调整图层顺序"
+msgstr "调整图层顺序"
+
+msgid "调整画布大小"
+msgstr "调整画布大小"
 
 msgid "调整背景图片"
 msgstr "调整背景图片"
@@ -2876,14 +2909,23 @@ msgstr "配置模板"
 msgid "配置目录"
 msgstr "配置目录"
 
+msgid "重做"
+msgstr "重做"
+
 msgid "重命名"
 msgstr "重命名"
+
+msgid "重命名图层"
+msgstr "重命名图层"
 
 msgid "重命名模板目录"
 msgstr "重命名模板目录"
 
 msgid "重命名游戏目录"
 msgstr "重命名游戏目录"
+
+msgid "重命名预设"
+msgstr "重命名预设"
 
 msgid "重置旋转"
 msgstr "重置旋转"
@@ -2914,6 +2956,9 @@ msgstr "鉴赏资源文件"
 
 msgid "鉴赏音乐"
 msgstr "鉴赏音乐"
+
+msgid "锁定图层"
+msgstr "锁定图层"
 
 msgid "长效"
 msgstr "长效"

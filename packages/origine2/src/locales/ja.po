@@ -425,6 +425,9 @@ msgstr "最終更新"
 msgid "修改游戏图标"
 msgstr "ゲームアイコンの変更"
 
+msgid "修改预设"
+msgstr ""
+
 msgid "修改颜色"
 msgstr "色を変更する"
 
@@ -595,6 +598,9 @@ msgstr "新しいテンプレートを作成"
 
 msgid "创建新游戏"
 msgstr "新しいゲームを作成"
+
+msgid "初始状态"
+msgstr ""
 
 msgid "删除"
 msgstr "削除"
@@ -823,6 +829,9 @@ msgstr "ポップアップをピン留め"
 
 msgid "图像"
 msgstr "画像"
+
+msgid "图层"
+msgstr ""
 
 msgid "图层组合"
 msgstr "レイヤー構成"
@@ -1415,6 +1424,9 @@ msgstr "提示ボタンのテキスト"
 msgid "搜索选项"
 msgstr "検索オプション"
 
+msgid "撤销"
+msgstr ""
+
 msgid "播放"
 msgstr "再生"
 
@@ -1610,6 +1622,9 @@ msgstr "回転(ラジアン)"
 msgid "旋转（角度）"
 msgstr "回転(かくど)"
 
+msgid "旋转图层"
+msgstr ""
+
 msgid "无"
 msgstr "Null"
 
@@ -1720,6 +1735,9 @@ msgstr "UI スタイルタグを置換"
 
 msgid "替换同目标动画"
 msgstr "同じ対象のアニメーションを置換"
+
+msgid "替换素材"
+msgstr ""
 
 msgid "未命名模板"
 msgstr "無題のテンプレート"
@@ -2225,6 +2243,9 @@ msgstr "無効時スタイル"
 msgid "移动到回收站失败"
 msgstr "ゴミ箱への移動に失敗しました"
 
+msgid "移动图层"
+msgstr ""
+
 msgid "移除属性"
 msgstr "プロパティを削除"
 
@@ -2371,6 +2392,9 @@ msgstr "スケール"
 
 msgid "缩放（Ctrl + 滚轮）"
 msgstr "ズーム（Ctrl + ホイール）"
+
+msgid "缩放图层"
+msgstr ""
 
 msgid "网格视图"
 msgstr "グリッドビュー"
@@ -2537,6 +2561,9 @@ msgstr "コーナーアバター"
 msgid "解锁名称"
 msgstr "CG/BGMの名前"
 
+msgid "解锁图层"
+msgstr ""
+
 msgid "解锁成就"
 msgstr "実績を解除"
 
@@ -2617,6 +2644,12 @@ msgstr "ロード画面"
 
 msgid "调整前景图片"
 msgstr "前景画像のリサイズ"
+
+msgid "调整图层顺序"
+msgstr ""
+
+msgid "调整画布大小"
+msgstr ""
 
 msgid "调整背景图片"
 msgstr "背景画像のリサイズ"
@@ -2876,14 +2909,23 @@ msgstr "テンプレートを設定"
 msgid "配置目录"
 msgstr "設定ディレクトリ"
 
+msgid "重做"
+msgstr ""
+
 msgid "重命名"
 msgstr "名前を変更"
+
+msgid "重命名图层"
+msgstr ""
 
 msgid "重命名模板目录"
 msgstr "テンプレート名変更"
 
 msgid "重命名游戏目录"
 msgstr "ゲームディレクトリ名変更"
+
+msgid "重命名预设"
+msgstr ""
 
 msgid "重置旋转"
 msgstr "回転をリセット"
@@ -2914,6 +2956,9 @@ msgstr "CG/BGMファイルを選択"
 
 msgid "鉴赏音乐"
 msgstr "BGM鑑賞"
+
+msgid "锁定图层"
+msgstr ""
 
 msgid "长效"
 msgstr "長期"

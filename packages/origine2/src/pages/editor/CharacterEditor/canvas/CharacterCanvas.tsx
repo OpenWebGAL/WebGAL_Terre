@@ -2,10 +2,10 @@ import { PointerEvent, useMemo, useRef, useState } from 'react';
 import {
   buildFigureAssetUrl,
   ICharacterCanvas,
-  ICharacterComponent,
   ICharacterLayer,
   resolveComponentScale,
 } from '../model/characterDocument';
+import type { UpdateLayer } from '../model/useCharacterDocument';
 import { CanvasToolbar } from './CanvasToolbar';
 import { IPoint } from './gizmoTransform';
 import { findHitLayer, inferCanvasSize, INaturalSize, resolveLayerMetrics } from './hitTestLayer';
@@ -18,12 +18,17 @@ interface ICharacterCanvasProps {
   canvas?: ICharacterCanvas;
   layers: ICharacterLayer[];
   visibleKeys: Set<string>;
+  lockedKeys: Set<string>;
+  onUndo?: () => void;
+  onRedo?: () => void;
+  onBeginDrag: () => void;
+  onEndDrag: () => void;
   selectedLayerKey: string | null;
   naturalSizes: Record<string, INaturalSize>;
   onImageLoad: (url: string, size: INaturalSize) => void;
   onCanvasChange: (canvas: ICharacterCanvas) => void;
   onSelectLayer: (key: string | null) => void;
-  onUpdateLayer: (key: string, updater: (comp: ICharacterComponent) => ICharacterComponent) => void;
+  onUpdateLayer: UpdateLayer;
 }
 
 const DRAG_THRESHOLD_PX = 3;
@@ -41,6 +46,11 @@ export function CharacterCanvas(props: ICharacterCanvasProps) {
     canvas,
     layers,
     visibleKeys,
+    lockedKeys,
+    onUndo,
+    onRedo,
+    onBeginDrag,
+    onEndDrag,
     selectedLayerKey,
     naturalSizes,
     onImageLoad,
@@ -78,6 +88,14 @@ export function CharacterCanvas(props: ICharacterCanvasProps) {
     return resolveLayerMetrics(selectedLayer.component, naturalSizes[selectedAssetUrl]);
   }, [selectedLayer, selectedAssetUrl, naturalSizes]);
 
+  const beginTransform = (key: string) => {
+    // 属性框在失焦时提交，先完成输入，再切换选中项并记录拖动起点。
+    viewportRef.current?.focus({ preventScroll: true });
+    if (key !== selectedLayerKey) onSelectLayer(key);
+    markInteracted();
+    onBeginDrag();
+  };
+
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     const viewport = viewportRef.current;
     if (!viewport) return;
@@ -96,6 +114,7 @@ export function CharacterCanvas(props: ICharacterCanvasProps) {
     const hit = findHitLayer({
       layers,
       visibleKeys,
+      lockedKeys,
       naturalSizes,
       imgElements: imgElementsRef.current,
       charDirPath,
@@ -104,10 +123,7 @@ export function CharacterCanvas(props: ICharacterCanvasProps) {
     });
     viewport.setPointerCapture(event.pointerId);
     if (hit) {
-      // 属性框在失焦时提交，必须先让当前图层收到输入，再切换选中项。
-      viewport.focus({ preventScroll: true });
-      if (hit.key !== selectedLayerKey) onSelectLayer(hit.key);
-      markInteracted();
+      beginTransform(hit.key);
       dragRef.current = {
         kind: 'layer',
         layerKey: hit.key,
@@ -141,12 +157,13 @@ export function CharacterCanvas(props: ICharacterCanvasProps) {
     }
     const x = drag.origin.x + Math.round(dx / view.zoom);
     const y = drag.origin.y + Math.round(dy / view.zoom);
-    onUpdateLayer(drag.layerKey, (comp) => ({ ...comp, x, y }));
+    onUpdateLayer(drag.layerKey, 'move', (comp) => ({ ...comp, x, y }));
   };
 
   const endDrag = () => {
     dragRef.current = null;
     setDragKind(null);
+    onEndDrag();
   };
 
   const cursor = dragKind === 'pan' ? 'grabbing' : dragKind === 'layer' ? 'move' : spacePressed ? 'grab' : 'default';
@@ -157,6 +174,8 @@ export function CharacterCanvas(props: ICharacterCanvasProps) {
         width={effectiveCanvas.width}
         height={effectiveCanvas.height}
         zoom={view.zoom}
+        onUndo={onUndo}
+        onRedo={onRedo}
         onCanvasChange={onCanvasChange}
         onZoomBy={zoomBy}
         onFitToViewport={fitToViewport}
@@ -169,8 +188,9 @@ export function CharacterCanvas(props: ICharacterCanvasProps) {
         style={{ cursor }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
+        onPointerUpCapture={endDrag}
+        onPointerCancelCapture={endDrag}
+        onLostPointerCapture={endDrag}
       >
         <div
           className={styles.stage}
@@ -222,15 +242,15 @@ export function CharacterCanvas(props: ICharacterCanvasProps) {
             );
           })}
         </div>
-        {selectedLayer && selectedMetrics && (
+        {selectedLayer && selectedMetrics && !lockedKeys.has(selectedLayer.key) && (
           <LayerTransformGizmo
             component={selectedLayer.component}
             metrics={selectedMetrics}
             naturalSize={selectedAssetUrl ? naturalSizes[selectedAssetUrl] : undefined}
             view={view}
             viewportRef={viewportRef}
-            onStartInteract={markInteracted}
-            onUpdate={(updater) => onUpdateLayer(selectedLayer.key, updater)}
+            onStartInteract={() => beginTransform(selectedLayer.key)}
+            onUpdate={(action, updater) => onUpdateLayer(selectedLayer.key, action, updater)}
           />
         )}
       </div>

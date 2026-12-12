@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ResizableSplit } from '../AnimationEditor/components/ResizableSplit';
 import { CharacterCanvas } from './canvas/CharacterCanvas';
 import { INaturalSize } from './canvas/hitTestLayer';
@@ -13,12 +13,39 @@ interface ICharacterEditorProps {
   initialText: string;
 }
 
+function useHistoryShortcuts(undo?: () => void, redo?: () => void) {
+  const editorRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.isComposing || event.altKey || !(event.ctrlKey || event.metaKey)) return;
+      const target = event.target;
+      if (!(target instanceof HTMLElement) || (target !== document.body && !editorRef.current?.contains(target))) return;
+      if (target.isContentEditable || target.matches('textarea, input:not([type="checkbox"])')) return;
+      const key = event.key.toLowerCase();
+      if (key !== 'z' && key !== 'y') return;
+      event.preventDefault();
+      if (key === 'y' || event.shiftKey) redo?.();
+      else undo?.();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [undo, redo]);
+  return editorRef;
+}
+
 /**
  * 合成角色图形编辑器：左侧为可缩放平移与直接拖动的立绘舞台，右侧为属性、图层与预设面板
  */
 export function CharacterEditor({ url, initialText }: ICharacterEditorProps) {
   const {
     doc,
+    undo,
+    redo,
+    history,
+    beginDrag,
+    endDrag,
+    lockedKeys,
+    toggleLayerLock,
     selectedLayerKey,
     setSelectedLayerKey,
     visibleKeys,
@@ -39,6 +66,7 @@ export function CharacterEditor({ url, initialText }: ICharacterEditorProps) {
   } = useCharacterDocument(url, initialText);
 
   const [naturalSizes, setNaturalSizes] = useState<Record<string, INaturalSize>>({});
+  const editorRef = useHistoryShortcuts(undo, redo);
 
   const charDirPath = useMemo(() => url.replace(/^\/+/, '').replace(/\/[^/]+$/, ''), [url]);
   const selectedLayer = useMemo(
@@ -65,6 +93,11 @@ export function CharacterEditor({ url, initialText }: ICharacterEditorProps) {
       canvas={doc.canvas}
       layers={canvasLayers}
       visibleKeys={visibleKeys}
+      lockedKeys={lockedKeys}
+      onUndo={undo}
+      onRedo={redo}
+      onBeginDrag={beginDrag}
+      onEndDrag={endDrag}
       selectedLayerKey={selectedLayerKey}
       naturalSizes={naturalSizes}
       onImageLoad={handleImageLoad}
@@ -78,6 +111,7 @@ export function CharacterEditor({ url, initialText }: ICharacterEditorProps) {
     <LayerInspectorPanel
       charDirPath={charDirPath}
       layer={selectedLayer}
+      locked={selectedLayer !== null && lockedKeys.has(selectedLayer.key)}
       naturalSizes={naturalSizes}
       onImageLoad={handleImageLoad}
       onRenameLayer={renameLayer}
@@ -87,9 +121,12 @@ export function CharacterEditor({ url, initialText }: ICharacterEditorProps) {
 
   const layerListPanel = (
     <LayerListPanel
+      history={history}
       charDirPath={charDirPath}
       layers={doc.layers}
       visibleKeys={visibleKeys}
+      lockedKeys={lockedKeys}
+      onToggleLock={toggleLayerLock}
       selectedLayerKey={selectedLayerKey}
       onSelectLayer={setSelectedLayerKey}
       onAddLayer={addLayer}
@@ -132,12 +169,14 @@ export function CharacterEditor({ url, initialText }: ICharacterEditorProps) {
   );
 
   return (
-    <ResizableSplit
-      direction="horizontal"
-      storageKey="character-editor-main-split"
-      defaultRatio={0.64}
-      first={canvas}
-      second={rightSide}
-    />
+    <div ref={editorRef} style={{ height: '100%' }}>
+      <ResizableSplit
+        direction="horizontal"
+        storageKey="character-editor-main-split"
+        defaultRatio={0.64}
+        first={canvas}
+        second={rightSide}
+      />
+    </div>
   );
 }

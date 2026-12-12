@@ -425,6 +425,9 @@ msgstr "수정 시간"
 msgid "修改游戏图标"
 msgstr "게임 아이콘 수정"
 
+msgid "修改预设"
+msgstr ""
+
 msgid "修改颜色"
 msgstr "색상 수정"
 
@@ -595,6 +598,9 @@ msgstr "새 템플릿 생성"
 
 msgid "创建新游戏"
 msgstr "새 게임 생성"
+
+msgid "初始状态"
+msgstr ""
 
 msgid "删除"
 msgstr "삭제"
@@ -823,6 +829,9 @@ msgstr "고정 팝업"
 
 msgid "图像"
 msgstr "이미지"
+
+msgid "图层"
+msgstr ""
 
 msgid "图层组合"
 msgstr "레이어 조합"
@@ -1415,6 +1424,9 @@ msgstr "힌트 버튼 텍스트"
 msgid "搜索选项"
 msgstr "옵션 검색"
 
+msgid "撤销"
+msgstr ""
+
 msgid "播放"
 msgstr "재생"
 
@@ -1610,6 +1622,9 @@ msgstr "회전 (호도)"
 msgid "旋转（角度）"
 msgstr "회전(각도)"
 
+msgid "旋转图层"
+msgstr ""
+
 msgid "无"
 msgstr "없음"
 
@@ -1720,6 +1735,9 @@ msgstr "UI 스타일 태그 교체"
 
 msgid "替换同目标动画"
 msgstr "동일 대상 애니메이션 교체"
+
+msgid "替换素材"
+msgstr ""
 
 msgid "未命名模板"
 msgstr "이름 없는 템플릿"
@@ -2225,6 +2243,9 @@ msgstr "비활성화 스타일"
 msgid "移动到回收站失败"
 msgstr "휴지통으로 이동하지 못했습니다"
 
+msgid "移动图层"
+msgstr ""
+
 msgid "移除属性"
 msgstr "속성 제거"
 
@@ -2371,6 +2392,9 @@ msgstr "축소/확대"
 
 msgid "缩放（Ctrl + 滚轮）"
 msgstr "확대/축소 (Ctrl + 휠)"
+
+msgid "缩放图层"
+msgstr ""
 
 msgid "网格视图"
 msgstr "그리드 보기"
@@ -2537,6 +2561,9 @@ msgstr "구석 미니 프로필"
 msgid "解锁名称"
 msgstr "명칭 해금"
 
+msgid "解锁图层"
+msgstr ""
+
 msgid "解锁成就"
 msgstr "업적 해금"
 
@@ -2617,6 +2644,12 @@ msgstr "불러오기 화면"
 
 msgid "调整前景图片"
 msgstr "전경 이미지 조정"
+
+msgid "调整图层顺序"
+msgstr ""
+
+msgid "调整画布大小"
+msgstr ""
 
 msgid "调整背景图片"
 msgstr "배경 이미지 조정"
@@ -2876,14 +2909,23 @@ msgstr "템플릿 구성"
 msgid "配置目录"
 msgstr "설정 목록"
 
+msgid "重做"
+msgstr ""
+
 msgid "重命名"
 msgstr "이름 바꾸기"
+
+msgid "重命名图层"
+msgstr ""
 
 msgid "重命名模板目录"
 msgstr "템플릿 목록의 이름 바꾸기"
 
 msgid "重命名游戏目录"
 msgstr "게임 목록의 이름 바꾸기"
+
+msgid "重命名预设"
+msgstr ""
 
 msgid "重置旋转"
 msgstr "회전 초기화"
@@ -2914,6 +2956,9 @@ msgstr "감상 리소스 파일"
 
 msgid "鉴赏音乐"
 msgstr "음악 감상"
+
+msgid "锁定图层"
+msgstr ""
 
 msgid "长效"
 msgstr "장기"

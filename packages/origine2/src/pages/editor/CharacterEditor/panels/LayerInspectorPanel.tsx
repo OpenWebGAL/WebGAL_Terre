@@ -7,19 +7,20 @@ import { extNameMap } from '@/pages/editor/ChooseFile/chooseFileConfig';
 import { INaturalSize } from '../canvas/hitTestLayer';
 import {
   buildFigureAssetUrl,
-  ICharacterComponent,
   ICharacterLayer,
   resolveComponentScale,
 } from '../model/characterDocument';
+import type { UpdateLayer } from '../model/useCharacterDocument';
 import styles from './characterPanels.module.scss';
 
 interface ILayerInspectorPanelProps {
   charDirPath: string;
   layer: ICharacterLayer | null;
+  locked: boolean;
   naturalSizes: Record<string, INaturalSize>;
   onImageLoad: (url: string, size: INaturalSize) => void;
   onRenameLayer: (oldKey: string, newKey: string) => boolean;
-  onUpdateLayer: (key: string, updater: (comp: ICharacterComponent) => ICharacterComponent) => void;
+  onUpdateLayer: UpdateLayer;
 }
 
 function parseSpinNumber(value: number | null | undefined, displayValue: string | undefined): number | null {
@@ -60,7 +61,7 @@ function AxisSpinField({ tag, value, step, min, disabled, placeholder, onCommit 
  * 右上属性检查器：编辑当前选中图层的名称、素材、位置、缩放、旋转与宽高
  */
 export function LayerInspectorPanel(props: ILayerInspectorPanelProps) {
-  const { charDirPath, layer, naturalSizes, onImageLoad, onRenameLayer, onUpdateLayer } = props;
+  const { charDirPath, layer, locked, naturalSizes, onImageLoad, onRenameLayer, onUpdateLayer } = props;
   const [nameDraft, setNameDraft] = useState(layer?.key ?? '');
 
   useEffect(() => {
@@ -92,7 +93,7 @@ export function LayerInspectorPanel(props: ILayerInspectorPanelProps) {
 
   const updateDimension = (axis: 'width' | 'height', nextValue: number | null) => {
     if (nextValue === null || nextValue <= 0) return;
-    onUpdateLayer(layer.key, (prev) => {
+    onUpdateLayer(layer.key, 'resize', (prev) => {
       if (axis === 'width') {
         const height = (prev.height ?? 0) > 0 ? prev.height : (natural?.height || nextValue);
         return { ...prev, width: nextValue, height, scale: undefined, scaleX: undefined, scaleY: undefined };
@@ -104,7 +105,7 @@ export function LayerInspectorPanel(props: ILayerInspectorPanelProps) {
 
   const updateScale = (axis: 'x' | 'y', nextValue: number | null) => {
     if (nextValue === null || nextValue <= 0) return;
-    onUpdateLayer(layer.key, (prev) => {
+    onUpdateLayer(layer.key, 'resize', (prev) => {
       const current = resolveComponentScale(prev);
       const nextX = axis === 'x' ? nextValue : current.scaleX;
       const nextY = axis === 'y' ? nextValue : current.scaleY;
@@ -125,6 +126,7 @@ export function LayerInspectorPanel(props: ILayerInspectorPanelProps) {
             size="small"
             appearance="filled-darker"
             value={nameDraft}
+            disabled={locked}
             onChange={(_, data) => setNameDraft(data.value)}
             onBlur={commitName}
             onKeyDown={handleNameKeyDown}
@@ -147,15 +149,17 @@ export function LayerInspectorPanel(props: ILayerInspectorPanelProps) {
             />
           )}
           <span className={styles.ellipsis} title={comp.src}>{comp.src}</span>
-          <ChooseFile
-            rootPath={charDirPath.split('/')}
-            selectedFilePath={comp.src}
-            extNames={extNameMap.get('image')}
-            button={<Button size="small" appearance="subtle">{t`选择`}</Button>}
-            onChange={(file) => {
-              if (file) onUpdateLayer(layer.key, (prev) => ({ ...prev, src: file.name }));
-            }}
-          />
+          {!locked && (
+            <ChooseFile
+              rootPath={charDirPath.split('/')}
+              selectedFilePath={comp.src}
+              extNames={extNameMap.get('image')}
+              button={<Button size="small" appearance="subtle">{t`选择`}</Button>}
+              onChange={(file) => {
+                if (file) onUpdateLayer(layer.key, 'replace', (prev) => ({ ...prev, src: file.name }));
+              }}
+            />
+          )}
         </div>
       </div>
 
@@ -164,15 +168,17 @@ export function LayerInspectorPanel(props: ILayerInspectorPanelProps) {
         <div className={styles.pairGroup}>
           <AxisSpinField
             tag="X"
+            disabled={locked}
             step={1}
             value={comp.x ?? 0}
-            onCommit={(next) => next !== null && onUpdateLayer(layer.key, (prev) => ({ ...prev, x: next }))}
+            onCommit={(next) => next !== null && onUpdateLayer(layer.key, 'move', (prev) => ({ ...prev, x: next }))}
           />
           <AxisSpinField
             tag="Y"
+            disabled={locked}
             step={1}
             value={comp.y ?? 0}
-            onCommit={(next) => next !== null && onUpdateLayer(layer.key, (prev) => ({ ...prev, y: next }))}
+            onCommit={(next) => next !== null && onUpdateLayer(layer.key, 'move', (prev) => ({ ...prev, y: next }))}
           />
         </div>
       </div>
@@ -184,7 +190,7 @@ export function LayerInspectorPanel(props: ILayerInspectorPanelProps) {
             tag="X"
             step={0.05}
             min={0.01}
-            disabled={hasExplicitSize}
+            disabled={locked || hasExplicitSize}
             value={scaleX}
             onCommit={(next) => updateScale('x', next)}
           />
@@ -192,7 +198,7 @@ export function LayerInspectorPanel(props: ILayerInspectorPanelProps) {
             tag="Y"
             step={0.05}
             min={0.01}
-            disabled={hasExplicitSize}
+            disabled={locked || hasExplicitSize}
             value={scaleY}
             onCommit={(next) => updateScale('y', next)}
           />
@@ -207,24 +213,25 @@ export function LayerInspectorPanel(props: ILayerInspectorPanelProps) {
             size="small"
             appearance="filled-darker"
             step={0.05}
+            disabled={locked}
             value={Number((comp.rotation ?? 0).toFixed(3))}
             onChange={(_, data) => {
               const next = parseSpinNumber(data.value, data.displayValue);
               if (next === null) return;
               const rounded = Number(next.toFixed(3));
-              onUpdateLayer(layer.key, (prev) => ({
+              onUpdateLayer(layer.key, 'rotate', (prev) => ({
                 ...prev,
                 rotation: Math.abs(rounded) < 0.001 ? undefined : rounded,
               }));
             }}
           />
-          {Boolean(comp.rotation) && (
+          {!locked && Boolean(comp.rotation) && (
             <Button
               size="small"
               appearance="subtle"
               icon={<DismissRegular />}
               title={t`重置旋转`}
-              onClick={() => onUpdateLayer(layer.key, (prev) => ({ ...prev, rotation: undefined }))}
+              onClick={() => onUpdateLayer(layer.key, 'rotate', (prev) => ({ ...prev, rotation: undefined }))}
             />
           )}
         </div>
@@ -235,6 +242,7 @@ export function LayerInspectorPanel(props: ILayerInspectorPanelProps) {
         <div className={styles.pairGroup}>
           <AxisSpinField
             tag="W"
+            disabled={locked}
             min={1}
             step={1}
             placeholder={t`自动`}
@@ -243,19 +251,20 @@ export function LayerInspectorPanel(props: ILayerInspectorPanelProps) {
           />
           <AxisSpinField
             tag="H"
+            disabled={locked}
             min={1}
             step={1}
             placeholder={t`自动`}
             value={comp.height ?? null}
             onCommit={(next) => updateDimension('height', next)}
           />
-          {hasAnySize && (
+          {!locked && hasAnySize && (
             <Button
               size="small"
               appearance="subtle"
               icon={<DismissRegular />}
               title={t`清除宽高`}
-              onClick={() => onUpdateLayer(layer.key, (prev) => ({ ...prev, width: undefined, height: undefined }))}
+              onClick={() => onUpdateLayer(layer.key, 'resize', (prev) => ({ ...prev, width: undefined, height: undefined }))}
             />
           )}
         </div>
