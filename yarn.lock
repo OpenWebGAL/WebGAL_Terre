@@ -6180,10 +6180,10 @@ ajv@^8.17.1:
     json-schema-traverse "^1.0.0"
     require-from-string "^2.0.2"
 
-angular-expressions@^1.4.3:
-  version "1.7.2"
-  resolved "https://registry.npmjs.org/angular-expressions/-/angular-expressions-1.7.2.tgz#280dbe3f44d00bf8288b6459c2bbf6a30f6618a6"
-  integrity sha512-FDxj4aZ1GXfxgAEs7x3HkH/ARBrqFKdn5DpwPTGWMbwxkRO4x6O+tzL4vM8WgiALcwfEIffIXClTeO0KEVDY1g==
+angular-expressions@~1.6.0:
+  version "1.6.0"
+  resolved "https://registry.yarnpkg.com/angular-expressions/-/angular-expressions-1.6.0.tgz#460537c558eb5dd6c37a066433dd0f26abdbe221"
+  integrity sha512-4QYyEk45qFwyVYOdm4lk2CvPJ9DyBuQJzCfVckUPpJWLzMPpNShqd6ZJsFYLa6mfokhh2bil7e6uY3yrKWL1+Q==
 
 ansi-colors@4.1.3:
   version "4.1.3"
@@ -6423,7 +6423,7 @@ axios@^0.24.0, axios@^0.36.0:
     follow-redirects "^1.16.2"
     form-data "^4.0.6"
 
-axios@^1.13.5, axios@^1.22.0:
+axios@^1.22.0:
   version "1.22.0"
   resolved "https://registry.npmjs.org/axios/-/axios-1.22.0.tgz#eeeb6dac0acfb33ad66680b68ab443f7a9b47f47"
   integrity sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==
@@ -10307,7 +10307,7 @@ lodash.sortby@^4.7.0:
   resolved "https://registry.yarnpkg.com/lodash.sortby/-/lodash.sortby-4.7.0.tgz#edd14c824e2cc9c1e0b0a1b42bb5210516a42438"
   integrity sha512-HDWXG8isMntAyRF5vZ7xKuEvOhT4AhlRt/3czTSjvGUxjYCBVRQY48ViDHyfYz9VIoBkW4TMGQNapx+l3RUwdA==
 
-lodash@4.17.21, lodash@^4.17.15, lodash@^4.17.19, lodash@^4.17.21, lodash@^4.17.23, lodash@^4.18.1:
+lodash@4.17.21, lodash@^4.17.15, lodash@^4.17.19, lodash@^4.17.21, lodash@^4.18.1:
   version "4.18.1"
   resolved "https://registry.npmjs.org/lodash/-/lodash-4.18.1.tgz#ff2b66c1f6326d59513de2407bf881439812771c"
   integrity sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==
@@ -13688,23 +13688,23 @@ wcwidth@^1.0.1:
   dependencies:
     defaults "^1.0.3"
 
-webgal-engine@4.7.0-preview.2:
-  version "4.7.0-preview.2"
-  resolved "https://registry.yarnpkg.com/webgal-engine/-/webgal-engine-4.7.0-preview.2.tgz#caaba50130de65200e4ef803777ae322c58cfe2d"
-  integrity sha512-KFIAU24n8PGIa06DrtfNAly3ccj5xtSPLMY9L4Qcx4i+ybGUz2TA4FjyLI7GVU6uCyFWLSOqDIx5q4kq+zYC+A==
+webgal-engine@4.7.0:
+  version "4.7.0"
+  resolved "https://registry.yarnpkg.com/webgal-engine/-/webgal-engine-4.7.0.tgz#c1b8b4f1bd31bf12a18de29fb897edfb0fd666fb"
+  integrity sha512-i8KifG7hVeRpxp5WMFCLlXFI1BYYholBbDz1DYMQUw1psBhcoWhyz5CYHQMbrxkJwSNp4KOO86GHb0knu6VNdA==
   dependencies:
     "@emotion/css" "^11.11.2"
     "@icon-park/react" "^1.4.2"
     "@pixi/assets" "6.5.10"
     "@pixi/basis" "6.5.10"
     "@reduxjs/toolkit" "^1.8.1"
-    angular-expressions "^1.4.3"
-    axios "^1.13.5"
+    angular-expressions "~1.6.0"
+    axios "^1.22.0"
     cloudlogjs "^1.0.9"
     gifuct-js "^2.1.2"
     i18next "^22.4.15"
     localforage "^1.10.0"
-    lodash "^4.17.23"
+    lodash "^4.18.1"
     mitt "^3.0.0"
     modern-css-reset "^1.4.0"
     pixi-filters "^4.2.0"
@@ -13720,10 +13720,10 @@ webgal-engine@4.7.0-preview.2:
     uuid "^9.0.0"
     vite-plugin-package-version "^1.0.2"
 
-webgal-parser@4.6.7:
-  version "4.6.7"
-  resolved "https://registry.yarnpkg.com/webgal-parser/-/webgal-parser-4.6.7.tgz#3507d4325cf1a807cabf6cb4ad09d065df14a926"
-  integrity sha512-ho94zuP4GwhvFVVoxsnG06/Jt4IAERbrzaEIz7kroa3naT1WHphzLxYKWbCt/2wXiyySPX5Qg4agBUaTmeSq8g==
+webgal-parser@4.7.0:
+  version "4.7.0"
+  resolved "https://registry.yarnpkg.com/webgal-parser/-/webgal-parser-4.7.0.tgz#bca06d7a42441ecb6182d2904a2a36ed1f493e59"
+  integrity sha512-S/3ujctcLGQbpNFdGyQoUME7Kj372m4cxvX3Sw3u6D8SAl8q3Lz0tlWzFzTJ4EStBcqr8UB5Bdphs3X1SxsV+w==
 
 webidl-conversions@^3.0.0:
   version "3.0.1"

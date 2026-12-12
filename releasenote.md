@@ -10,11 +10,21 @@
 
 游戏配置新增“落地启动图”设置，支持替换游戏首屏落地页背景图；同时提供旧版模板一键升级引导流程。
 
-内置 WebGAL 4.7.0-preview.2 引擎，并升级桌面端 Electron 运行环境至 v30。
+角色编辑器新增历史记录面板和撤销、重做功能，支持锁定图层。
+
+内置 WebGAL 4.7.0 引擎，并升级桌面端 Electron 运行环境至 v42。
 
 #### 修复
 
-优化顶部工具栏“常规演出”分列排版，避免挤占下方剧本编辑空间。
+顶部工具栏的“常规演出”按钮改为三列，为剧本编辑留出更多空间。
+
+修复角色编辑器切换图层时可能丢失刚输入的属性值、单击选中图层时可能误拖立绘的问题。
+
+修复图片选择器无法选择 GIF 文件的问题。
+
+新建游戏或模板、重命名游戏目录时，新增对目录名末尾句点和空格的检查。
+
+补齐角色编辑器、流程图等界面的英语、日语和韩语翻译。
 
 <!-- English Translation -->
 ## Release Notes
@@ -29,11 +39,21 @@ Added per-screen preset switching and custom screen bundle importing, bundled Re
 
 Added a "Landing image" setting in Game Configuration to customize the initial landing screen background, along with a one-click upgrade guide for legacy templates.
 
-Bundled WebGAL 4.7.0-preview.2 engine and upgraded the desktop Electron runtime to v30.
+Added a History panel, undo, redo, and layer locking to the character editor.
+
+Bundled WebGAL 4.7.0 engine and upgraded the desktop Electron runtime to v42.
 
 #### Fixes
 
-Improved the layout of the "Regular performance" section in the top toolbar with multi-column grouping so it no longer crowds the script editing area.
+The "Regular performance" buttons in the top toolbar now use three columns, leaving more room for the script editor.
+
+Fixed issues where switching layers could discard a property value and clicking a layer could move it slightly.
+
+Fixed an issue that prevented selecting GIF files in the image picker.
+
+Added checks for trailing periods and spaces in folder names when creating games or templates and renaming game folders.
+
+Completed English, Japanese, and Korean translations in the character editor, flowchart editor, and other panels.
 
 <!-- Japanese Translation -->
 ## リリースノート
@@ -48,8 +68,18 @@ Improved the layout of the "Regular performance" section in the top toolbar with
 
 ゲーム設定に「ランディング画像」項目を追加し、初回起動時のランディング画面の背景を差し替えられるようにしたほか、旧形式テンプレートのワンクリックアップグレード案内に対応しました。
 
-WebGAL 4.7.0-preview.2 エンジンを同梱し、デスクトップ版の Electron ランタイムを v30 へ更新しました。
+キャラクターエディタに履歴パネルを追加し、操作の取り消し、やり直し、レイヤーのロックに対応しました。
+
+WebGAL 4.7.0 エンジンを同梱し、デスクトップ版の Electron ランタイムを v42 へ更新しました。
 
 #### 修正
 
-上部ツールバーの「通常演出」を複数列に整理し、下部のスクリプト編集スペースを圧迫しないようにしました。
+上部ツールバーの「通常演出」のボタンを 3 列に並べ、スクリプトの編集スペースを広げました。
+
+キャラクターエディタで、レイヤーの切り替え時に入力した値が失われたり、クリックしただけで立ち絵が動いたりする問題を修正しました。
+
+画像選択画面で GIF ファイルを選べない問題を修正しました。
+
+ゲームやテンプレートの作成時とゲームフォルダーの名前変更時に、フォルダー名の末尾のピリオドや空白をチェックするようにしました。
+
+キャラクターエディタやフローチャートなどで不足していた英語・日本語・韓国語の翻訳を補いました。
