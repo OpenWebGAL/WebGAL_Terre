@@ -6,6 +6,7 @@ import stylesAs from "./addSentence.module.scss";
 import stylesGe from '../graphicalEditor.module.scss';
 import { commandType } from "webgal-parser/src/interface/sceneInterface";
 import { Dismiss24Filled, Dismiss24Regular, bundleIcon } from "@fluentui/react-icons";
+import { t } from "@lingui/macro";
 
 export enum addSentenceType {
   forward,
@@ -70,7 +71,7 @@ export function AddSentenceDialog(props: IAddSentenceDialogProps) {
             <DialogTrigger action="close">
               <Button
                 appearance="subtle"
-                aria-label="close"
+                aria-label={t({ message: '关闭', context: 'dismiss' })}
                 icon={<DismissIcon />}
               />
             </DialogTrigger>

@@ -65,7 +65,7 @@ export function ExportTab() {
     dismissAllToasts();
     dispatchToast(
       <Toast>
-        <ToastTitle action={<Link onClick={() => dismissAllToasts()}>{t`关闭`}</Link>}>{t`提示`}</ToastTitle>
+        <ToastTitle action={<Link onClick={() => dismissAllToasts()}>{t({ message: '关闭', context: 'dismiss' })}</Link>}>{t`提示`}</ToastTitle>
         <ToastBody subtitle={`${t`耗时`}：${Date.now() - timeCurrent.current} ms`}>
           <div>{intent === 'success' ? t`导出成功！` : t`导出失败！`}</div>
           {intent === 'success' && extra}
@@ -86,7 +86,7 @@ export function ExportTab() {
                 .then(() => notify())
                 .catch(() => notify('error'));
             }}
-            icon={<GlobeIcon aria-label="Export Web" className={s.iconColor} />}
+            icon={<GlobeIcon aria-label={t`导出为网页`} className={s.iconColor} />}
             text={t`导出为网页`}
           />
           {osInfo?.platform !== 'android' && (
@@ -98,7 +98,7 @@ export function ExportTab() {
                   .then(() => notify('success', exeShowcaseHint))
                   .catch(() => notify('error'));
               }}
-              icon={<DesktopIcon aria-label="Export Exe" className={s.iconColor} />}
+              icon={<DesktopIcon aria-label={t`导出为可执行文件`} className={s.iconColor} />}
               text={t`导出为可执行文件`}
             />
           )}
@@ -110,7 +110,7 @@ export function ExportTab() {
                 .then(() => notify())
                 .catch(() => notify('error'));
             }}
-            icon={<img src={AndroidIcon} className={s.iconColor} alt="Export Android" />}
+            icon={<img src={AndroidIcon} className={s.iconColor} alt={t`导出为安卓项目文件`} />}
             text={t`导出为安卓项目文件`}
           />
         </TabItem>

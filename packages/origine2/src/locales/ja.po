@@ -17,6 +17,12 @@ msgstr ""
 msgid ";注释"
 msgstr ";コメント"
 
+msgid "[主线]"
+msgstr "[本編]"
+
+msgid "[支线]"
+msgstr "[サブ]"
+
 msgid "*设置拾色器后，点击此按钮以保存更改"
 msgstr "*カラーピッカー設定後、このボタンで保存"
 
@@ -34,6 +40,9 @@ msgstr "1, 2, 3, ..."
 
 msgid "4.6 用户数据迁移"
 msgstr "4.6 ユーザーデータ移行"
+
+msgid "applyStyle 已覆盖"
+msgstr "applyStyle で上書き済み"
 
 msgid "applyStyle:TextBox_ShowName_Background->TextBox_ShowName_Background_Red;"
 msgstr "applyStyle:TextBox_ShowName_Background->TextBox_ShowName_Background_Red;"
@@ -185,6 +194,9 @@ msgstr "unlockCg:;"
 msgid "wait:1000;"
 msgstr "wait:1000;"
 
+msgid "WebGAL 4.7 已采用全新的独立界面架构，不再支持直接编辑旧版模板。"
+msgstr "WebGAL 4.7 では新しい独立画面アーキテクチャが採用されており、旧形式テンプレートの直接編集には対応していません。"
+
 msgid "WebGAL Standard"
 msgstr "WebGAL Standard"
 
@@ -233,9 +245,6 @@ msgstr "下へ移動"
 msgid "不使用 when 条件"
 msgstr "when 条件を使用しない"
 
-msgid "不可选项"
-msgstr "選択できない選択肢"
-
 msgid "不应用模板"
 msgstr "テンプレートを適用しない"
 
@@ -247,6 +256,9 @@ msgstr "循環接続は作成できません"
 
 msgid "不设定"
 msgstr "未設定"
+
+msgid "不透明"
+msgstr "不透明度"
 
 msgid "与同目标动画并行"
 msgstr "同じ対象のアニメーションと並行実行"
@@ -278,8 +290,8 @@ msgstr "立ち絵や背景画像に複数のアニメーション効果を設定
 msgid "为立绘或背景图片调用动画效果"
 msgstr "立ち絵や背景画像にアニメーション効果を適用する"
 
-msgid "主要样式"
-msgstr "メインスタイル"
+msgid "主线剧情"
+msgstr "メインストーリー"
 
 msgid "主页"
 msgstr "WebGALホーム"
@@ -287,11 +299,20 @@ msgstr "WebGALホーム"
 msgid "主题"
 msgstr "テーマ"
 
+msgid "九宫格"
+msgstr "9スライス"
+
+msgid "交互状态"
+msgstr "インタラクション状態"
+
 msgid "亮度"
 msgstr "輝度"
 
 msgid "仅用于预览，不会写入动画文件"
 msgstr "プレビュー専用で、アニメーションファイルには保存されません"
+
+msgid "仍直接应用"
+msgstr "そのまま適用"
 
 msgid "从上一关键帧到此帧"
 msgstr "前のキーフレームからこのキーフレームまで"
@@ -304,6 +325,9 @@ msgstr "このシーンから選択"
 
 msgid "从默认状态开始"
 msgstr "デフォルトの状態から開始"
+
+msgid "代码"
+msgstr "コード"
 
 msgid "代码编辑器"
 msgstr "コードエディタ"
@@ -404,6 +428,9 @@ msgstr "最終更新"
 msgid "修改游戏图标"
 msgstr "ゲームアイコンの変更"
 
+msgid "修改预设"
+msgstr "プリセットを編集"
+
 msgid "修改颜色"
 msgstr "色を変更する"
 
@@ -449,6 +476,9 @@ msgstr "入場時間（ミリ秒）"
 msgid "全局变量"
 msgstr "グローバル変数"
 
+msgid "全局弹窗"
+msgstr "グローバルダイアログ"
+
 msgid "全屏文字"
 msgstr "全画面テキスト"
 
@@ -473,8 +503,12 @@ msgstr "About"
 msgid "关联立绘"
 msgstr "関連する立ち絵"
 
+msgctxt "dismiss"
 msgid "关闭"
-msgstr "閉鎖中"
+msgstr "閉じる"
+
+msgid "关闭"
+msgstr "オフ"
 
 msgid "关闭小头像"
 msgstr "アバターを非表示"
@@ -488,11 +522,17 @@ msgstr "背景画像を非表示"
 msgid "关闭预览窗口"
 msgstr "プレビューウィンドウを閉じる"
 
+msgid "内"
+msgstr "内側"
+
 msgid "内容"
 msgstr "内容"
 
-msgid "内层文本"
-msgstr "内側テキスト"
+msgid "内置"
+msgstr "組み込み"
+
+msgid "内置模板为只读，请新建模板后再更换界面"
+msgstr "組み込みテンプレートは読み取り専用です。新しいテンプレートを作成してから画面を切り替えてください。"
 
 msgid "内边距"
 msgstr "パディング"
@@ -548,6 +588,9 @@ msgstr "背景画像の切り替え"
 msgid "切换角色"
 msgstr "キャラクターの切り替え"
 
+msgid "切片"
+msgstr "スライス"
+
 msgid "列表视图"
 msgstr "リストビュー"
 
@@ -562,6 +605,9 @@ msgstr "新しいテンプレートを作成"
 
 msgid "创建新游戏"
 msgstr "新しいゲームを作成"
+
+msgid "初始状态"
+msgstr "初期状態"
 
 msgid "删除"
 msgstr "削除"
@@ -599,6 +645,9 @@ msgstr "更新"
 msgid "刷新游戏"
 msgstr "ゲームをリフレッシュ"
 
+msgid "刷新预览"
+msgstr "プレビューを更新"
+
 msgid "前景"
 msgstr "Foreground"
 
@@ -620,6 +669,21 @@ msgstr "フレームコントロール"
 msgid "动画编辑器"
 msgstr "アニメーションエディタ"
 
+msgid "动画预览"
+msgstr "アニメーションプレビュー"
+
+msgid "包含"
+msgstr "収める"
+
+msgid "升级并继续"
+msgstr "アップグレードして続行"
+
+msgid "升级模板"
+msgstr "テンプレートをアップグレード"
+
+msgid "升级游戏模板失败，请检查游戏目录权限后重试。"
+msgstr "ゲームテンプレートのアップグレードに失敗しました。ディレクトリの権限を確認して再試行してください。"
+
 msgid "半张嘴"
 msgstr "半分開いた口"
 
@@ -638,8 +702,18 @@ msgstr "ユーザーデータを新しいディレクトリへ移行します。
 msgid "即将把用户数据迁移回默认目录。文件较多时可能需要一些时间。"
 msgstr "ユーザーデータを既定のディレクトリへ戻します。ファイルが多い場合は時間がかかることがあります。"
 
+msgctxt "edit history"
+msgid "历史记录"
+msgstr "履歴"
+
+msgid "历史记录"
+msgstr "バックログ"
+
 msgid "厚度"
 msgstr "厚さ"
+
+msgid "原尺寸"
+msgstr "元のサイズ"
 
 msgid "原样式->新样式，多个用逗号分隔"
 msgstr "元のスタイル->新しいスタイル、複数はカンマで区切る"
@@ -652,6 +726,9 @@ msgstr "引数の値。波かっこ補間で呼び出し元の変数を参照で
 
 msgid "参数名"
 msgstr "引数名"
+
+msgid "双线"
+msgstr "二重線"
 
 msgid "反射电影滤镜"
 msgstr "反射映画"
@@ -680,6 +757,9 @@ msgstr "変数名"
 msgid "变量表达式"
 msgstr "変数式"
 
+msgid "叠色"
+msgstr "オーバーレイ色"
+
 msgid "只展示节点，不展示名称"
 msgstr "ノードのみ表示し、名前は表示しない"
 
@@ -691,9 +771,6 @@ msgstr "$0 で現在の入力を表せます"
 
 msgid "可能原因是脚本中存在循环跳转，或者目标行之前需要快进的行数过多。"
 msgstr "スクリプト内のループジャンプ、または対象行までの早送り行数が多すぎることが原因の可能性があります。"
-
-msgid "可选项"
-msgstr "選択可能な選択肢"
 
 msgid "右"
 msgstr "右"
@@ -722,8 +799,20 @@ msgstr "右揃え"
 msgid "名称"
 msgstr "名前"
 
+msgid "向上"
+msgstr "上方向"
+
 msgid "向上添加"
 msgstr "上に追加"
+
+msgid "向下"
+msgstr "下方向"
+
+msgid "向右"
+msgstr "右方向"
+
+msgid "向左"
+msgstr "左方向"
 
 msgid "启动、切换或停止背景音乐的播放"
 msgstr "BGMの再生を開始、切り替え、または停止する"
@@ -755,8 +844,14 @@ msgstr "ポップアップをピン留め"
 msgid "图像"
 msgstr "画像"
 
+msgid "图层"
+msgstr "レイヤー"
+
 msgid "图层组合"
 msgstr "レイヤー構成"
+
+msgid "图形"
+msgstr "ビジュアル"
 
 msgid "图形编辑器"
 msgstr "グラフィックエディタ"
@@ -800,6 +895,9 @@ msgstr "ファイルエクスプローラーで開く"
 msgid "在新标签页中预览"
 msgstr "新しいタブでプレビュー"
 
+msgid "在新标签页打开"
+msgstr "新しいタブで開く"
+
 msgid "在游戏中显示当前变量"
 msgstr "ゲーム内に現在の変数を表示"
 
@@ -824,6 +922,9 @@ msgstr "シーンの読み込みに失敗しました。ファイルが存在す
 msgid "场景返回"
 msgstr "シーンから戻る"
 
+msgid "填充"
+msgstr "フィット"
+
 msgid "填写参数值"
 msgstr "パラメータ値を入力"
 
@@ -833,8 +934,8 @@ msgstr "複雑アニメーション"
 msgid "复杂动画名来自引擎内置动画。若要使用项目动画文件，通常应使用“调用动画”。"
 msgstr "複雑アニメーション名はエンジン内蔵アニメーションに由来します。プロジェクトのアニメーションファイルを使う場合は通常「アニメーション呼び出し」を使用します。"
 
-msgid "外层文本"
-msgstr "外側テキスト"
+msgid "外观样式"
+msgstr "外観スタイル"
 
 msgid "外边距"
 msgstr "マージン"
@@ -875,14 +976,29 @@ msgstr "フォントタイプ"
 msgid "字体配置"
 msgstr "フォント設定"
 
+msgid "字号"
+msgstr "文字サイズ"
+
+msgid "字影"
+msgstr "文字の影"
+
 msgid "字母间距"
 msgstr "文字間隔"
+
+msgid "字色"
+msgstr "文字色"
+
+msgid "字距"
+msgstr "字間"
 
 msgid "字重"
 msgstr "フォントの太さ"
 
 msgid "存档变量"
 msgstr "セーブデータ変数"
+
+msgid "存档界面"
+msgstr "セーブ画面"
 
 msgid "定位方式"
 msgstr "位置決め方法"
@@ -905,6 +1021,9 @@ msgstr "リアルタイムプレビューの早送りがタイムアウト制限
 msgid "实时预览打开"
 msgstr "リアルタイムプレビューオン"
 
+msgid "实线"
+msgstr "実線"
+
 msgid "实验性快速预览"
 msgstr "実験的高速プレビュー"
 
@@ -920,14 +1039,14 @@ msgstr "コントラスト"
 msgid "对话"
 msgstr "ダイアログ"
 
-msgid "对话框文字"
-msgstr "ダイアログテキスト"
-
 msgid "对话框标题"
 msgstr "ダイアログタイトル"
 
 msgid "导入模板"
 msgstr "テンプレートをインポート"
+
+msgid "导入自定义界面"
+msgstr "カスタム画面をインポート"
 
 msgid "导出"
 msgstr "エクスポート"
@@ -965,12 +1084,6 @@ msgstr "テキストボックスのテキストを未読に設定"
 msgid "小"
 msgstr "小さい"
 
-msgid "小头像图像"
-msgstr "アバター画像"
-
-msgid "小头像容器"
-msgstr "アバターコンテナ"
-
 msgid "小头像文件"
 msgstr "アバターファイル"
 
@@ -982,6 +1095,9 @@ msgstr "まだフォントが追加されていません"
 
 msgid "尚未配置任何字体"
 msgstr "まだフォントが設定されていません"
+
+msgid "尺寸"
+msgstr "サイズ"
 
 msgid "局部变量"
 msgstr "ローカル変数"
@@ -997,6 +1113,12 @@ msgstr "中央揃え"
 
 msgid "居中对齐"
 msgstr "中央揃え"
+
+msgid "展开全部"
+msgstr "すべて展開"
+
+msgid "展开样式区"
+msgstr "スタイルパネルを展開"
 
 msgid "展示小头像"
 msgstr "アバターを表示"
@@ -1046,14 +1168,8 @@ msgstr "早送り済み行数"
 msgid "已禁用，删除操作会永久删除"
 msgstr "無効: 削除操作はファイルを完全に削除します"
 
-msgid "已读文本"
-msgstr "既読テキスト"
-
-msgid "已读文本内层"
-msgstr "既読テキスト内側"
-
-msgid "已读文本外层"
-msgstr "既読テキスト外側"
+msgid "布局由列表控制"
+msgstr "レイアウトはリストで制御"
 
 msgid "帧继承"
 msgstr "キーフレーム継承"
@@ -1091,11 +1207,20 @@ msgstr "すでに適用されているテンプレート"
 msgid "应用颜色变化"
 msgstr "色の変更を適用"
 
+msgid "底框图"
+msgstr "枠画像"
+
+msgid "底部快捷栏"
+msgstr "下部コントロールバー"
+
 msgid "延迟时间（秒）"
 msgstr "遅延時間（秒）"
 
+msgid "建议先将其升级为 4.7 模板后再继续应用（旧版 Stage、UI 目录会自动备份至 legacy-backup）。"
+msgstr "適用する前に 4.7 形式へアップグレードすることをおすすめします（既存の Stage・UI フォルダは legacy-backup にバックアップされます）。"
+
 msgid "开启"
-msgstr "有効化"
+msgstr "オン"
 
 msgid "开启时，关键帧中的值基于对象当前的状态计算，例如位置、旋转为相加，缩放为相乘；关闭时均为绝对值。可在属性的菜单中修改计算方式。"
 msgstr "オンの場合、キーフレームの値はオブジェクトの現在の状態を基準に計算されます（位置・回転は加算、スケールは乗算など）。オフの場合はすべて絶対値になります。計算方法は各プロパティのメニューで変更できます。"
@@ -1124,8 +1249,23 @@ msgstr "現在のシーンに選択可能なラベルはありません"
 msgid "当前处于 portable 模式，实际数据目录由安装目录下的 data 文件夹决定。"
 msgstr "現在 Portable モードです。実際のデータディレクトリはインストールディレクトリ内の data フォルダーで決まります。"
 
+msgid "当前模板为旧版格式（{versionText}）"
+msgstr "旧形式のテンプレート（{versionText}）"
+
 msgid "当前没有检测到可迁移内容，但新版本已经切换为用户数据目录。"
 msgstr "移行可能な内容は検出されませんでしたが、このバージョンではユーザーデータディレクトリへ切り替わっています。"
+
+msgid "当前浏览器不支持视频播放。"
+msgstr "お使いのブラウザーでは動画を再生できません。"
+
+msgid "当前浏览器不支持音频播放。"
+msgstr "お使いのブラウザーでは音声を再生できません。"
+
+msgid "当前游戏使用的模板（{templateLabel}，{templateVersionLabel}）为旧版格式，当前引擎（v{engineVersionLabel}）已不再兼容旧版模板，预览暂时回退至默认界面。"
+msgstr "現在のゲームで使用されているテンプレート（{templateLabel}、{templateVersionLabel}）は旧形式です。現在のエンジン（v{engineVersionLabel}）は旧形式テンプレートに非対応のため、デフォルト UI にフォールバックしています。"
+
+msgid "当前游戏模板版本（{templateVersionLabel}）与当前引擎版本（v{engineVersionLabel}）大版本不一致，已回退至默认界面。请检查游戏所用的引擎或模板版本。"
+msgstr "ゲームテンプレートのバージョン（{templateVersionLabel}）とエンジンのバージョン（v{engineVersionLabel}）のメジャーバージョンが一致しないため、デフォルト UI にフォールバックしました。エンジンまたはテンプレートのバージョンを確認してください。"
 
 msgid "当前版本"
 msgstr "現在のバージョン"
@@ -1138,6 +1278,9 @@ msgstr "現在の環境ではシステムのフォルダー選択を使用でき
 
 msgid "当前预览变量"
 msgstr "現在のプレビュー変数"
+
+msgid "影色"
+msgstr "影の色"
 
 msgid "循环播放"
 msgstr "ループ再生"
@@ -1172,8 +1315,14 @@ msgstr "このバージョンを無視する"
 msgid "恢复默认目录"
 msgstr "既定のディレクトリに戻す"
 
+msgid "悬停"
+msgstr "ホバー"
+
 msgid "我确定要删除游戏"
 msgstr "ゲームを削除することを確認しました"
+
+msgid "所选模板为旧版格式"
+msgstr "選択されたテンプレートは旧形式です"
 
 msgid "手动触发下一句"
 msgstr "手動で次の行を表示"
@@ -1211,8 +1360,14 @@ msgstr "この文まで実行"
 msgid "执行后清除角色名"
 msgstr "実行後にキャラクター名を消去"
 
+msgid "扩展"
+msgstr "広がり"
+
 msgid "扩展名"
 msgstr "拡張子"
+
+msgid "拉伸"
+msgstr "引き伸ばし"
 
 msgid "拖动调整时间，右键设置缓动或删除"
 msgstr "ドラッグで時間を調整、右クリックでイージングの設定や削除"
@@ -1232,11 +1387,23 @@ msgstr "継続時間（ミリ秒）"
 msgid "指针"
 msgstr "ポインター"
 
+msgid "按下"
+msgstr "押下"
+
 msgid "排序方式"
 msgstr "並べ替え"
 
+msgid "排版"
+msgstr "タイポグラフィ"
+
 msgid "控制是否要显示文本框"
 msgstr "テキストボックスの表示を制御する"
+
+msgid "描边"
+msgstr "縁取り"
+
+msgid "描边色"
+msgstr "縁取り色"
 
 msgid "提交"
 msgstr "提出"
@@ -1280,6 +1447,9 @@ msgstr "提示ボタンのテキスト"
 msgid "搜索选项"
 msgstr "検索オプション"
 
+msgid "撤销"
+msgstr "元に戻す"
+
 msgid "播放"
 msgstr "再生"
 
@@ -1300,6 +1470,15 @@ msgstr "操作"
 
 msgid "操作失败"
 msgstr "操作に失敗しました"
+
+msgid "支线{0}"
+msgstr "サブストーリー{0}"
+
+msgid "收起全部"
+msgstr "すべて折りたたむ"
+
+msgid "收起样式区"
+msgstr "スタイルパネルを折りたたむ"
 
 msgid "放大"
 msgstr "拡大"
@@ -1364,6 +1543,9 @@ msgstr "テキスト表示完了後、次の文を実行"
 msgid "文字展示完等待"
 msgstr "テキスト表示完了待ち"
 
+msgid "文字样式"
+msgstr "テキストスタイル"
+
 msgid "文字颜色"
 msgstr "文字色"
 
@@ -1379,17 +1561,8 @@ msgstr "テキストボックス"
 msgid "文本框"
 msgstr "テキストボックス"
 
-msgid "文本框（小头像关闭时）"
-msgstr "テキストボックス（アバターが閉じている場合）"
-
-msgid "文本框文本"
-msgstr "テキストボックスのテキスト"
-
 msgid "文本框显示状态"
 msgstr "テキストボックス表示状態"
-
-msgid "文本框背景"
-msgstr "テキストボックスの背景"
 
 msgid "文本长度 (em)"
 msgstr "テキストの長さ (em)"
@@ -1478,11 +1651,17 @@ msgstr "回転(ラジアン)"
 msgid "旋转（角度）"
 msgstr "回転(かくど)"
 
+msgid "旋转图层"
+msgstr "レイヤーを回転"
+
 msgid "无"
 msgstr "Null"
 
 msgid "无匹配选项"
 msgstr "一致するオプションがありません"
+
+msgid "无效的资源类型"
+msgstr "無効なアセット形式です"
 
 msgid "日语"
 msgstr "日本語"
@@ -1493,11 +1672,20 @@ msgstr "旧カスタムエンジン"
 msgid "旧游戏目录"
 msgstr "旧ゲームディレクトリ"
 
+msgid "旧版"
+msgstr "旧版"
+
+msgid "旧版模板当前为只读状态，升级后即可编辑"
+msgstr "旧形式テンプレートは現在読み取り専用です。アップグレードすると編集できます"
+
 msgid "旧自定义模板"
 msgstr "旧カスタムテンプレート"
 
 msgid "是否固定弹窗"
 msgstr "ポップアップをピン留め"
+
+msgid "是否立即将该游戏的模板升级为 4.7 格式？升级后会自动迁移标题、文本框与分支选择样式，并将原有 Stage、UI 目录备份至 game/template/legacy-backup。"
+msgstr "このゲームのテンプレートを今すぐ 4.7 形式にアップグレードしますか？タイトル・テキストボックス・選択肢のスタイルが自動移行され、元の Stage・UI フォルダは game/template/legacy-backup にバックアップされます。"
 
 msgid "是否自定义分隔符"
 msgstr "カスタム区切り文字を使用"
@@ -1541,6 +1729,9 @@ msgstr "ダイアログ"
 msgid "普通对话，显示角色名"
 msgstr "通常の会話、キャラクター名を表示"
 
+msgid "暂不升级"
+msgstr "後で"
+
 msgid "暂停"
 msgstr "一時停止"
 
@@ -1565,14 +1756,35 @@ msgstr "その他のオプション"
 msgid "更多配置"
 msgstr "その他の設定"
 
+msgid "更换界面"
+msgstr "画面を切り替え"
+
+msgid "更换界面失败"
+msgstr "画面の切り替えに失敗しました"
+
 msgid "替换 UI 样式标签"
 msgstr "UI スタイルタグを置換"
 
 msgid "替换同目标动画"
 msgstr "同じ対象のアニメーションを置換"
 
+msgid "替换素材"
+msgstr "素材を差し替え"
+
+msgid "未命名模板"
+msgstr "無題のテンプレート"
+
+msgid "未找到样式文件"
+msgstr "スタイルファイルが見つかりません"
+
 msgid "未指定"
 msgstr "指定なし"
+
+msgid "未知版本"
+msgstr "不明なバージョン"
+
+msgid "未设置"
+msgstr "未設定"
 
 msgid "未识别"
 msgstr "認識されないコマンド"
@@ -1580,11 +1792,20 @@ msgstr "認識されないコマンド"
 msgid "未识别的指令"
 msgstr "認識されないコマンド"
 
+msgid "未选择"
+msgstr "未選択"
+
 msgid "未选择图层"
 msgstr "レイヤー未選択"
 
+msgid "未选择场景"
+msgstr "シーン未選択"
+
 msgid "未选择跳转目标"
 msgstr "ジャンプ先が選択されていません"
+
+msgid "未选择部件"
+msgstr "パーツが選択されていません"
 
 msgid "未选择预设"
 msgstr "プリセット未選択"
@@ -1622,29 +1843,8 @@ msgstr "ラベル名"
 msgid "标红的参数名是引擎保留的通用参数名，不会作为局部变量传入被调用的场景，请换一个名字。"
 msgstr "赤い引数名はエンジンが予約している共通パラメータ名です。ローカル変数として呼び出されたシーンに渡されないため、別の名前に変更してください。"
 
-msgid "标题"
-msgstr "タイトル"
-
-msgid "标题备用背景"
-msgstr "タイトル代替背景"
-
-msgid "标题按钮"
-msgstr "タイトルボタン"
-
-msgid "标题按钮列表"
-msgstr "タイトルボタンリスト"
-
-msgid "标题按钮文字"
-msgstr "タイトルボタンテキスト"
-
-msgid "标题按钮文字内层"
-msgstr "タイトルボタンテキスト内層"
-
-msgid "标题按钮文字外层"
-msgstr "タイトルボタンテキスト外層"
-
-msgid "标题按钮禁用"
-msgstr "タイトルボタン無効"
+msgid "标题界面"
+msgstr "タイトル画面"
 
 msgid "标题背景图片"
 msgstr "タイトルの背景画像"
@@ -1664,17 +1864,38 @@ msgstr "ルートテキストの長さ (rem)"
 msgid "根节点"
 msgstr "ルートノード"
 
+msgid "检测到旧版 UI 模板"
+msgstr "旧形式の UI テンプレートを検出しました"
+
 msgid "检测到需要迁移的内容：{0}。"
 msgstr "移行が必要な内容を検出しました：{0}。"
 
 msgid "模式"
 msgstr "モード"
 
+msgid "模拟数据"
+msgstr "シミュレートデータ"
+
 msgid "模板"
 msgstr "テンプレート"
 
+msgid "模板 \"{templateName}\" 仍是旧版格式，WebGAL 4.7 引擎已不再直接兼容旧版模板。"
+msgstr "テンプレート \"{templateName}\" は旧形式のため、WebGAL 4.7 エンジンではそのまま使用できません。"
+
+msgid "模板与引擎版本不匹配"
+msgstr "テンプレートとエンジンのバージョン不一致"
+
 msgid "模板列表"
 msgstr "テンプレートリスト"
+
+msgid "模板升级失败"
+msgstr "テンプレートのアップグレードに失敗しました"
+
+msgid "模板升级失败，请检查模板文件是否可写后重试。"
+msgstr "テンプレートのアップグレードに失敗しました。ファイルが書き込み可能か確認して再試行してください。"
+
+msgid "模板升级失败，请检查模板目录是否可写后重试。"
+msgstr "テンプレートのアップグレードに失敗しました。フォルダが書き込み可能か確認して再試行してください。"
 
 msgid "模板名称"
 msgstr "テンプレート名"
@@ -1688,8 +1909,14 @@ msgstr "テンプレートのインポートに失敗しました。同名のテ
 msgid "模板导入成功"
 msgstr "テンプレートをインポートしました"
 
+msgid "模板已升级为 4.7 格式"
+msgstr "テンプレートを 4.7 形式にアップグレードしました"
+
 msgid "模板目录"
 msgstr "テンプレートディレクトリ"
+
+msgid "模板目录不能以句点或空格结尾。"
+msgstr "テンプレートディレクトリ名の末尾にピリオドや空白は使用できません。"
 
 msgid "模糊"
 msgstr "ぼやける"
@@ -1708,6 +1935,9 @@ msgstr "アニメーションエディタを使用中のため、ゲームプレ
 
 msgid "正在加载模板配置"
 msgstr "テンプレート設定を読み込み中"
+
+msgid "正在升级..."
+msgstr "アップグレード中..."
 
 msgid "正在读取场景…"
 msgstr "シーンを読み込み中…"
@@ -1729,6 +1959,9 @@ msgstr "このコマンドはすべてのゲームが終わるときに使用"
 
 msgid "每个流程图只能有一个根节点"
 msgstr "各フローチャートに設定できるルートノードは 1 つだけです"
+
+msgid "毛玻璃"
+msgstr "すりガラス"
 
 msgid "永不换行"
 msgstr "折り返しなし"
@@ -1753,6 +1986,9 @@ msgstr "コメント"
 
 msgid "注释仅在编辑时可见，游戏中不会执行"
 msgstr "コメントは編集時のみ表示され、ゲームプレイ時には非表示"
+
+msgid "流程图"
+msgstr "フローチャート"
 
 msgid "流程图列表"
 msgstr "フローチャート一覧"
@@ -1814,11 +2050,17 @@ msgstr "指定位置のキャラクターを追加または切り替える"
 msgid "添加新行"
 msgstr "新しい行を追加"
 
+msgid "添加新语句"
+msgstr "新しいステートメントを追加"
+
 msgid "添加根节点"
 msgstr "ルートノードを追加"
 
 msgid "添加自定义属性"
 msgstr "カスタム属性を追加"
+
+msgid "添加色标"
+msgstr "カラーストップを追加"
 
 msgid "添加节点"
 msgstr "ノードを追加"
@@ -1850,6 +2092,12 @@ msgstr "キャラクターをクリア"
 msgid "清除角色名，留空角色名的语句不再显示角色名"
 msgstr "キャラクター名を消去し、キャラクター名が空欄の文ではキャラクター名を表示しない"
 
+msgid "渐变"
+msgstr "グラデーション"
+
+msgid "渐隐"
+msgstr "フェードマスク"
+
 msgid "游戏"
 msgstr "ゲーム"
 
@@ -1871,6 +2119,9 @@ msgstr "ゲームコントロール"
 msgid "游戏目录"
 msgstr "ゲームディレクトリ"
 
+msgid "游戏目录不能以句点或空格结尾。"
+msgstr "ゲームディレクトリ名の末尾にピリオドや空白は使用できません。"
+
 msgid "游戏简介"
 msgstr "ゲーム概要"
 
@@ -1889,8 +2140,14 @@ msgstr "スクリーン"
 msgid "滤镜"
 msgstr "フィルター"
 
+msgid "点击下方升级按钮即可将其转换为 4.7 模板：系统会保留原有字体与资源文件，自动迁移标题、文本框与分支选择样式，并将旧版 Stage、UI 目录备份至 legacy-backup 文件夹。"
+msgstr "下のボタンから 4.7 形式へ変換できます。既存のフォントとアセットは保持され、タイトル・テキストボックス・選択肢のスタイルを自動移行し、旧 Stage・UI フォルダは legacy-backup にバックアップされます。"
+
 msgid "点击或拖拽文件至此上传"
 msgstr "ここまでクリックかドラッグでアップロードします"
+
+msgid "点击编辑节点名称"
+msgstr "クリックしてノード名を編集"
 
 msgid "点状电影滤镜"
 msgstr "ドット映画"
@@ -1903,6 +2160,9 @@ msgstr "エフェクト状態"
 
 msgid "特殊演出"
 msgstr "特別演出"
+
+msgid "环绕"
+msgstr "均等繰り返し"
 
 msgid "用户数据"
 msgstr "ユーザーデータ"
@@ -1928,6 +2188,15 @@ msgstr "映画モード"
 msgid "电影模式值"
 msgstr "映画モードの値"
 
+msgid "画布编辑"
+msgstr "キャンバス編集"
+
+msgid "界面导入失败"
+msgstr "画面のインポートに失敗しました"
+
+msgid "界面导入成功"
+msgstr "画面をインポートしました"
+
 msgid "留空使用默认值"
 msgstr "空欄で既定値を使用"
 
@@ -1936,6 +2205,9 @@ msgstr "空欄なら戻り値なし。数値、true/false、文字列、式が�
 
 msgid "百分比。 0-100 有效"
 msgstr "百分率。 0-100 有効"
+
+msgid "盒影"
+msgstr "ボックスシャドウ"
 
 msgid "目前没有打开任何文件"
 msgstr "現在開いているファイルはありません"
@@ -2012,8 +2284,14 @@ msgstr "動画のスキップを無効にする"
 msgid "禁用"
 msgstr "無効化"
 
+msgid "禁用样式"
+msgstr "無効時スタイル"
+
 msgid "移动到回收站失败"
 msgstr "ゴミ箱への移動に失敗しました"
+
+msgid "移动图层"
+msgstr "レイヤーを移動"
 
 msgid "移除属性"
 msgstr "プロパティを削除"
@@ -2048,8 +2326,14 @@ msgstr "一定時間待機"
 msgid "等待时间（单位为毫秒）"
 msgstr "待機時間（ミリ秒）"
 
+msgid "等待预览上报部件"
+msgstr "プレビューからパーツ情報を待機中"
+
 msgid "简体中文"
 msgstr "簡体字中国語"
+
+msgid "简易模式"
+msgstr "簡易モード"
 
 msgid "红色通道"
 msgstr "赤いチャネル"
@@ -2059,6 +2343,9 @@ msgstr "素材"
 
 msgid "紧急回避"
 msgstr "緊急回避"
+
+msgid "纯色"
+msgstr "単色"
 
 msgid "纹理"
 msgstr "Tex"
@@ -2095,6 +2382,9 @@ msgstr "絶対"
 
 msgid "绝对值"
 msgstr "絶対値"
+
+msgid "继承"
+msgstr "継承"
 
 msgid "继续游戏按钮"
 msgstr "「続きから」ボタン"
@@ -2150,8 +2440,14 @@ msgstr "スケール"
 msgid "缩放（Ctrl + 滚轮）"
 msgstr "ズーム（Ctrl + ホイール）"
 
+msgid "缩放图层"
+msgstr "レイヤーを拡大・縮小"
+
 msgid "网格视图"
 msgstr "グリッドビュー"
+
+msgid "羽化"
+msgstr "ぼかし"
 
 msgid "老电影滤镜"
 msgstr "古い映画"
@@ -2161,6 +2457,9 @@ msgstr "時間がかかります"
 
 msgid "背景"
 msgstr "Background"
+
+msgid "背景与材质"
+msgstr "背景とマテリアル"
 
 msgid "背景图像位置"
 msgstr "背景画像位置"
@@ -2204,6 +2503,9 @@ msgstr "ツールバーを自動的に隠す"
 msgid "自定义"
 msgstr "カスタム"
 
+msgid "自定义 (CSS)"
+msgstr "カスタム (CSS)"
+
 msgid "自定义 Live2D 绘制范围"
 msgstr "Live2D 描画範囲のカスタマイズ"
 
@@ -2228,6 +2530,9 @@ msgstr "ステージオブジェクトコントロール"
 msgid "舞台画面"
 msgstr "ステージ画面"
 
+msgid "节点 {nextNodeId}"
+msgstr "ノード {nextNodeId}"
+
 msgid "节点操作"
 msgstr "ノード操作"
 
@@ -2243,11 +2548,23 @@ msgstr "ユーザーからの文字入力を取得"
 msgid "获取输入"
 msgstr "入力を取得"
 
+msgid "菜单浮层"
+msgstr "メニューオーバーレイ"
+
+msgid "落地启动图"
+msgstr "ランディング画像"
+
 msgid "蓝色通道"
 msgstr "青いチャネル"
 
+msgid "虚线"
+msgstr "破線"
+
 msgid "行脚本"
 msgstr " スクリプトの行、"
+
+msgid "行高"
+msgstr "行の高さ"
 
 msgid "补充"
 msgstr "補完"
@@ -2267,6 +2584,9 @@ msgstr "プロパティ{0}を削除しますか？"
 msgid "覆盖"
 msgstr "カバレッジ"
 
+msgid "角度"
+msgstr "角度"
+
 msgid "角色"
 msgstr "キャラクター"
 
@@ -2285,26 +2605,14 @@ msgstr "キャラクター名を空白のままにすると前の文から継承
 msgid "角色名，留空以继承上句:对话;"
 msgstr "キャラクター名を空白のままにすると前の文から継承;ダイアログ;"
 
-msgid "角色名内层文本"
-msgstr "キャラクター名内側テキスト"
-
-msgid "角色名外层文本"
-msgstr "キャラクター名外側テキスト"
-
-msgid "角色名容器"
-msgstr "キャラクター名コンテナ"
-
-msgid "角色名文本框"
-msgstr "キャラクター名テキストボックス"
-
-msgid "角色名文本框背景"
-msgstr "キャラクター名テキストボックスの背景"
-
 msgid "角落头像"
 msgstr "コーナーアバター"
 
 msgid "解锁名称"
 msgstr "CG/BGMの名前"
+
+msgid "解锁图层"
+msgstr "レイヤーのロックを解除"
 
 msgid "解锁成就"
 msgstr "実績を解除"
@@ -2333,6 +2641,9 @@ msgstr "変数を設定"
 msgid "设置普通变量或全局变量"
 msgstr "通常変数またはグローバル変数を設定"
 
+msgid "设置界面"
+msgstr "設定画面"
+
 msgid "设置立绘或背景的进出场动画"
 msgstr "人物や背景のアニメーションを設定する。"
 
@@ -2357,6 +2668,9 @@ msgstr "このコマンドは認識されません、スクリプト編集モー
 msgid "该文件类型不支持预览"
 msgstr "このファイルタイプはプレビューをサポートしていません"
 
+msgid "详细模式"
+msgstr "詳細モード"
+
 msgid "语言"
 msgstr "言語"
 
@@ -2375,8 +2689,17 @@ msgstr "フォント名を入力または選択してください"
 msgid "请输入搜索提示词..."
 msgstr "検索ヒントを入力してください..."
 
+msgid "读档界面"
+msgstr "ロード画面"
+
 msgid "调整前景图片"
 msgstr "前景画像のリサイズ"
+
+msgid "调整图层顺序"
+msgstr "レイヤーの順序を変更"
+
+msgid "调整画布大小"
+msgstr "キャンバスサイズを変更"
 
 msgid "调整背景图片"
 msgstr "背景画像のリサイズ"
@@ -2410,6 +2733,9 @@ msgstr "デバッグ変数"
 
 msgid "资源"
 msgstr "アセット"
+
+msgid "起止"
+msgstr "範囲"
 
 msgid "起止回弹"
 msgstr "バックインアウト"
@@ -2462,6 +2788,18 @@ msgstr "入力検証の正規表現"
 msgid "输入目标 ID"
 msgstr "ターゲットIDを入力"
 
+msgid "边框"
+msgstr "ボーダー"
+
+msgid "边框与效果"
+msgstr "枠線とエフェクト"
+
+msgid "边框宽"
+msgstr "ボーダー幅"
+
+msgid "边框色"
+msgstr "ボーダー色"
+
 msgid "迁移到此目录"
 msgstr "このディレクトリへ移行"
 
@@ -2483,6 +2821,12 @@ msgstr "戻り値"
 msgid "返回值写入"
 msgstr "戻り値の書き込み先"
 
+msgid "返回模板列表"
+msgstr "テンプレート一覧に戻る"
+
+msgid "返回项目列表"
+msgstr "プロジェクト一覧に戻る"
+
 msgid "进出场动画"
 msgstr "入退場アニメーション"
 
@@ -2494,6 +2838,12 @@ msgstr "退場時間（ミリ秒）"
 
 msgid "适配画布"
 msgstr "キャンバスに合わせる"
+
+msgid "选中"
+msgstr "選択中"
+
+msgid "选中样式"
+msgstr "選択時のスタイル"
 
 msgid "选择"
 msgstr "選択"
@@ -2588,20 +2938,8 @@ msgstr "色を選ぶ"
 msgid "选项"
 msgstr "選択肢を設定"
 
-msgid "选项列表"
-msgstr "選択肢リスト"
-
 msgid "选项名称"
 msgstr "選択肢を設定"
-
-msgid "选项按钮"
-msgstr "選択肢ボタン"
-
-msgid "选项按钮（禁用）"
-msgstr "選択肢ボタン（無効状態）"
-
-msgid "选项按钮外层"
-msgstr "選択肢ボタン外層"
 
 msgid "透明度（0-1）"
 msgstr "透明度（０－１）"
@@ -2624,14 +2962,23 @@ msgstr "テンプレートを設定"
 msgid "配置目录"
 msgstr "設定ディレクトリ"
 
+msgid "重做"
+msgstr "やり直す"
+
 msgid "重命名"
 msgstr "名前を変更"
+
+msgid "重命名图层"
+msgstr "レイヤー名を変更"
 
 msgid "重命名模板目录"
 msgstr "テンプレート名変更"
 
 msgid "重命名游戏目录"
 msgstr "ゲームディレクトリ名変更"
+
+msgid "重命名预设"
+msgstr "プリセット名を変更"
 
 msgid "重置旋转"
 msgstr "回転をリセット"
@@ -2651,6 +2998,9 @@ msgstr "CG鑑賞"
 msgid "鉴赏排序"
 msgstr "鑑賞の並び順"
 
+msgid "鉴赏界面"
+msgstr "鑑賞画面"
+
 msgid "鉴赏系列"
 msgstr "鑑賞シリーズ"
 
@@ -2659,6 +3009,9 @@ msgstr "CG/BGMファイルを選択"
 
 msgid "鉴赏音乐"
 msgstr "BGM鑑賞"
+
+msgid "锁定图层"
+msgstr "レイヤーをロック"
 
 msgid "长效"
 msgstr "長期"
@@ -2729,6 +3082,9 @@ msgstr "組み込みテンプレートはインストールディレクトリに
 msgid "预览"
 msgstr "プレビュー"
 
+msgid "预览交互"
+msgstr "インタラクティブプレビュー"
+
 msgid "预览初始状态"
 msgstr "プレビューの初期状態"
 
@@ -2794,6 +3150,9 @@ msgstr "デフォルト値は50"
 
 msgid "默认变换和效果"
 msgstr "デフォルトの変換と効果"
+
+msgid "默认字重"
+msgstr "標準の太さ"
 
 msgid "默认语言"
 msgstr "デフォルト言語"

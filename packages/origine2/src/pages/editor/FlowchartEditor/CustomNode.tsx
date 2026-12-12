@@ -89,7 +89,7 @@ const CustomNode = memo(({ data, selected, id }: CustomNodeProps) => {
                 setIsEditingLabel(true);
                 setTempLabel(data.label);
               }}
-              title="点击编辑节点名称"
+              title={t`点击编辑节点名称`}
             >
               {data.label}
             </div>
@@ -103,11 +103,11 @@ const CustomNode = memo(({ data, selected, id }: CustomNodeProps) => {
               <span>{sceneName}</span>
             </div>
           ) : (
-            <div className={styles.noScene}>未选择场景</div>
+            <div className={styles.noScene}>{t`未选择场景`}</div>
           )}
 
           <ChooseFile
-            title="选择场景文件"
+            title={t`选择场景文件`}
             basePath={['scene']}
             selectedFilePath={sceneName}
             onChange={handleSceneSelect}

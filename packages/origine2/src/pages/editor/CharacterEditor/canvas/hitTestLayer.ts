@@ -119,6 +119,7 @@ function isOpaqueAtPoint(params: {
 export function findHitLayer(params: {
   layers: ICharacterLayer[];
   visibleKeys: Set<string>;
+  lockedKeys: Set<string>;
   naturalSizes: Record<string, INaturalSize>;
   imgElements: Map<string, HTMLImageElement>;
   charDirPath: string;
@@ -127,7 +128,7 @@ export function findHitLayer(params: {
 }): ICharacterLayer | null {
   const { layers, visibleKeys, naturalSizes, imgElements, charDirPath, stageX, stageY } = params;
   for (const layer of layers) {
-    if (!visibleKeys.has(layer.key)) continue;
+    if (!visibleKeys.has(layer.key) || params.lockedKeys.has(layer.key)) continue;
     const url = buildFigureAssetUrl(charDirPath, layer.component.src);
     const img = imgElements.get(layer.key);
     const natural = naturalSizes[url] ?? (img?.naturalWidth ? { width: img.naturalWidth, height: img.naturalHeight } : undefined);

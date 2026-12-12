@@ -10,7 +10,7 @@ import {WebgalParser} from "@/pages/editor/GraphicalEditor/parser";
 import {logger} from "@/utils/logger";
 import {textboxThemes} from "./constants";
 import {TabItem} from "@/pages/editor/Topbar/components/TabItem";
-import {Add, Plus, Write} from "@icon-park/react";
+import {Add, CloseSmall, Plus, Write} from "@icon-park/react";
 import {
   Button,
   Dialog,
@@ -41,6 +41,7 @@ import axios from "axios";
 import {EditorPreviewClient} from "@/utils/editorPreviewClient";
 import {eventBus} from "@/utils/eventBus";
 import { TemplateConfigDto, TemplateInfoDto } from "@/api/Api";
+import { UpgradeLegacyTemplateDialog } from "@/components/UpgradeLegacyTemplateDialog/UpgradeLegacyTemplateDialog";
 import { IconWithTextItem } from "../../components/IconWithTextItem";
 import IconCreator from "@/components/IconCreator/IconCreator";
 import { extNameMap } from "@/pages/editor/ChooseFile/chooseFileConfig";
@@ -82,6 +83,10 @@ export default function GameConfig({ mode = 'full' }: GameConfigProps) {
   const currentTemplateName = currentTemplateResp.data?.name ?? '';
 
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateInfoDto | null>(null);
+  const [upgradeDialogOpen, setUpgradeDialogOpen] = useState(false);
+
+  const formatTemplateLabel = (tpl: Pick<TemplateInfoDto, 'name' | 'isLegacy'>) =>
+    tpl.isLegacy ? `${tpl.name} (${t`旧版`})` : tpl.name;
 
   useEffect(() => {
     if (templateList && currentTemplateResp.data) {
@@ -93,13 +98,22 @@ export default function GameConfig({ mode = 'full' }: GameConfigProps) {
     }
   }, [templateList, currentTemplateResp.data]);
 
-  async function applyNewTemplate() {
+  async function doApplyNewTemplate() {
     if (selectedTemplate) {
       await api.manageTemplateControllerApplyTemplateToGame({gameDir, templateDir: selectedTemplate.dir});
       // 更新模板后，让游戏再去拉一次模板的样式文件
       EditorPreviewClient.reloadTemplates();
       await currentTemplateResp.mutate();
     }
+  }
+
+  async function applyNewTemplate() {
+    if (!selectedTemplate) return;
+    if (selectedTemplate.isLegacy) {
+      setUpgradeDialogOpen(true);
+      return;
+    }
+    await doApplyNewTemplate();
   }
 
   function updateGameConfig() {
@@ -116,10 +130,14 @@ export default function GameConfig({ mode = 'full' }: GameConfigProps) {
     return gameConfig.value.find(e => e.command === key)?.args ?? [];
   }
 
-  function updateGameConfigSimpleByKey(key: string, value: string) {
+  function updateGameConfigSimpleByKey(key: string, value: string, removeIfEmpty = false) {
     const newConfig = cloneDeep(gameConfig.value);
     const index = newConfig.findIndex(e => e.command === key);
-    if (index >= 0) {
+    if (removeIfEmpty && value === '') {
+      if (index >= 0) {
+        newConfig.splice(index, 1);
+      }
+    } else if (index >= 0) {
       newConfig[index].args = [value];
     } else {
       newConfig.push({command: key, args: [value], options: []});
@@ -217,6 +235,16 @@ export default function GameConfig({ mode = 'full' }: GameConfigProps) {
           value={getConfigContentAsString('Title_bgm')}
           onChange={(e: string) => updateGameConfigSimpleByKey('Title_bgm', e)}/>,
       )}
+      {mode === 'full' && renderConfigItem(t`落地启动图`,
+        <GameConfigEditorWithFileChoose
+          sourceBase="background"
+          extNameList={extNameMap.get('image') ?? []}
+          key="landingImage"
+          clearable
+          placeholder={t`未设置`}
+          value={getConfigContentAsString('Landing_img')}
+          onChange={(e: string) => updateGameConfigSimpleByKey('Landing_img', e, true)}/>,
+      )}
       {mode === 'full' && renderConfigItem(t`启动图`,
         <GameConfigEditorWithImageFileChoose
           sourceBase="background"
@@ -236,7 +264,7 @@ export default function GameConfig({ mode = 'full' }: GameConfigProps) {
           <div className={styles.applyTemplateSelectorLine}>
             <Dropdown
               style={{minWidth: 150}}
-              value={!selectedTemplate ? '' : selectedTemplate.name}
+              value={!selectedTemplate ? '' : formatTemplateLabel(selectedTemplate)}
               selectedOptions={[!selectedTemplate ? '' : selectedTemplate.dir]}
               onOptionSelect={(_, data) => {
                 if (data.optionValue){
@@ -245,12 +273,22 @@ export default function GameConfig({ mode = 'full' }: GameConfigProps) {
                 }
               }}
             >
-              {(templateList ?? []).map(template => <Option key={template.dir} value={template.dir}>{template.name}</Option>)}
+              {(templateList ?? []).map(template => <Option key={template.dir} value={template.dir}>{formatTemplateLabel(template)}</Option>)}
             </Dropdown>
             <Trans>
               <Button onClick={applyNewTemplate}>应用新的模板</Button>
             </Trans>
           </div>
+          {selectedTemplate && (
+            <UpgradeLegacyTemplateDialog
+              open={upgradeDialogOpen}
+              templateDir={selectedTemplate.dir}
+              templateName={selectedTemplate.name}
+              allowApplyDirectly
+              onClose={() => setUpgradeDialogOpen(false)}
+              onProceed={doApplyNewTemplate}
+            />
+          )}
         </div>,
         true,
       )}
@@ -360,7 +398,7 @@ export function GameConfigDialog({
           <DialogTitle
             action={
               <DialogTrigger action="close">
-                <Button appearance="subtle" aria-label={t`关闭`} icon={<DismissIcon />} />
+                <Button appearance="subtle" aria-label={t({ message: '关闭', context: 'dismiss' })} icon={<DismissIcon />} />
               </DialogTrigger>
             }
           >
@@ -446,11 +484,12 @@ function GameConfigEditorWithSelector(props: IGameConfigEditor & {
 
 function GameConfigEditorWithFileChoose(props: IGameConfigEditor & {
   sourceBase: string,
-  extNameList: string[]
+  extNameList: string[],
+  clearable?: boolean,
+  placeholder?: string,
 }) {
-  const inputBoxRef = useRef<HTMLInputElement>(null);
   return <div className={styles.textEditArea}>
-    {props.value}
+    {props.value || (props.placeholder ? <span style={{color: 'var(--text-sub)'}}>{props.placeholder}</span> : null)}
     <ChooseFile
       basePath={[props.sourceBase]}
       button={
@@ -465,6 +504,15 @@ function GameConfigEditorWithFileChoose(props: IGameConfigEditor & {
         }
       }}
       extNames={props.extNameList}/>
+    {props.clearable && props.value && (
+      <span
+        className={styles.editButton}
+        title={t`清除`}
+        onClick={() => props.onChange('')}
+      >
+        <CloseSmall theme="outline" size="16" fill="var(--text-sub)" strokeWidth={3}/>
+      </span>
+    )}
   </div>;
 }
 

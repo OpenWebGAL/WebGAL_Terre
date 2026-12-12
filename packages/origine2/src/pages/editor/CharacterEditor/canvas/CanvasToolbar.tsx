@@ -1,5 +1,5 @@
 import { Button, SpinButton } from '@fluentui/react-components';
-import { ZoomInRegular, ZoomOutRegular } from '@fluentui/react-icons';
+import { ArrowRedoRegular, ArrowUndoRegular, ZoomInRegular, ZoomOutRegular } from '@fluentui/react-icons';
 import { t } from '@lingui/macro';
 import { ICharacterCanvas } from '../model/characterDocument';
 import styles from './characterCanvas.module.scss';
@@ -8,6 +8,8 @@ interface ICanvasToolbarProps {
   width: number;
   height: number;
   zoom: number;
+  onUndo?: () => void;
+  onRedo?: () => void;
   onCanvasChange: (canvas: ICharacterCanvas) => void;
   onZoomBy: (factor: number) => void;
   onFitToViewport: () => void;
@@ -22,9 +24,26 @@ function parseSpinInt(value: number | null | undefined, displayValue: string | u
 /**
  * 画布顶部工具栏：画布宽高输入与缩放百分比控制
  */
-export function CanvasToolbar({ width, height, zoom, onCanvasChange, onZoomBy, onFitToViewport }: ICanvasToolbarProps) {
+export function CanvasToolbar(props: ICanvasToolbarProps) {
+  const { width, height, zoom, onUndo, onRedo, onCanvasChange, onZoomBy, onFitToViewport } = props;
   return (
     <div className={styles.toolbar}>
+      <Button
+        size="small"
+        appearance="subtle"
+        icon={<ArrowUndoRegular />}
+        title={t`撤销` + ' (Ctrl+Z)'}
+        disabled={!onUndo}
+        onClick={onUndo}
+      />
+      <Button
+        size="small"
+        appearance="subtle"
+        icon={<ArrowRedoRegular />}
+        title={t`重做` + ' (Ctrl+Shift+Z)'}
+        disabled={!onRedo}
+        onClick={onRedo}
+      />
       <div className={styles.sizeGroup}>
         <SpinButton
           className={styles.sizeInput}

@@ -40,7 +40,7 @@ export function TerrePanel(props: {
           action={
             <Button
               appearance="subtle"
-              aria-label="Close"
+              aria-label={t({ message: '关闭', context: 'dismiss' })}
               icon={<DismissIcon />}
               onClick={() => updateExpand(0)}
             />
@@ -100,7 +100,7 @@ export function GlobalTerrePanel() {
           action={
             <Button
               appearance="subtle"
-              aria-label="Close"
+              aria-label={t({ message: '关闭', context: 'dismiss' })}
               icon={<DismissIcon />}
               onClick={() => setPanel(null)}
             />

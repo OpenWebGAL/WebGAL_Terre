@@ -27,6 +27,9 @@
 }
 
 .toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   margin-left: auto;
 }
 
@@ -156,6 +159,38 @@
     .thumb20 {
       opacity: 0.55;
     }
+  }
+}
+
+.historyRow {
+  width: 100%;
+  padding: 0 10px;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--text);
+
+  .ellipsis {
+    text-align: right;
+    color: var(--text-sub);
+  }
+
+  &[aria-current='step'] {
+    background: var(--primary-10pct);
+    box-shadow: inset 2px 0 var(--primary);
+  }
+
+  &:focus-visible {
+    outline: 1px solid var(--primary);
+    outline-offset: -1px;
+  }
+
+  &.future,
+  &.future .ellipsis {
+    color: var(--text-weak);
   }
 }
 

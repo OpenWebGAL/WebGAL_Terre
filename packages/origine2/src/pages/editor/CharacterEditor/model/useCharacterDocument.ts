@@ -1,20 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import debounce from 'lodash/debounce';
 import { api } from '@/api';
 import { useJsonFileText } from '@/pages/editor/ResourceDisplay/JsonResourceDisplay/JsonResourceDisplay';
-import {
-  deriveLayerKey,
-  derivePresetKey,
-  ICharacterCanvas,
-  ICharacterComponent,
-  ICharacterDocument,
-  parseCharacter,
-  serializeCharacter,
-} from './characterDocument';
+import { deriveLayerKey, derivePresetKey, ICharacterCanvas, ICharacterComponent } from './characterDocument';
 import {
   addLayerToDoc,
   deleteSetKey,
-  getInitialVisibleKeys,
   removeLayerFromDoc,
   removePresetFromDoc,
   renameLayerInDoc,
@@ -26,150 +17,188 @@ import {
   toggleSetKey,
   updateLayerInDoc,
 } from './characterOperations';
+import { LayerEdit, useCharacterHistory } from './useCharacterHistory';
+
+export type UpdateLayer = (
+  key: string,
+  action: LayerEdit,
+  updater: (comp: ICharacterComponent) => ICharacterComponent,
+) => void;
 
 const SAVE_DELAY = 300;
 
-/**
- * 编辑合成角色文档：防抖写回 figure.json 并维护选中图层、可见性与当前预设
- */
-export function useCharacterDocument(url: string, initialText: string) {
+function useCharacterSave(url: string, initialText: string, text: string) {
   const { mutate } = useJsonFileText(url);
-  const [doc, setDoc] = useState(() => parseCharacter(initialText));
-  const [selectedLayerKey, setSelectedLayerKey] = useState<string | null>(() => doc.layers[0]?.key ?? null);
-  const [visibleKeys, setVisibleKeys] = useState<Set<string>>(() => getInitialVisibleKeys(doc));
-  const [selectedPresetKey, setSelectedPresetKey] = useState<string | null>(
-    () => Object.keys(doc.presets ?? {})[0] ?? null,
-  );
-
-  // 新建空 figure.json 时 initialText 为空，打开后立即序列化并触发一次保存
-  const lastTextRef = useRef(initialText.trim() === '' ? '' : serializeCharacter(doc));
+  // 新建空 figure.json 时立即触发一次保存
+  const lastTextRef = useRef(initialText.trim() === '' ? '' : text);
   const mutateRef = useRef(mutate);
   mutateRef.current = mutate;
-  const docRef = useRef(doc);
-  docRef.current = doc;
-  const visibleKeysRef = useRef(visibleKeys);
-  visibleKeysRef.current = visibleKeys;
 
   const debouncedSave = useMemo(
     () =>
-      debounce((nextDoc: ICharacterDocument) => {
-        const text = serializeCharacter(nextDoc);
+      debounce((nextText: string) => {
         // 切回脚本编辑器时立即同步 SWR 缓存，避免等待写盘 HTTP 往返导致旧 JSON 闪烁
-        mutateRef.current(text, { revalidate: false });
-        api.manageGameControllerEditTextFile({ textFile: text, path: url });
+        mutateRef.current(nextText, { revalidate: false });
+        api.manageGameControllerEditTextFile({ textFile: nextText, path: url });
       }, SAVE_DELAY),
     [url],
   );
 
   useEffect(() => {
-    const text = serializeCharacter(doc);
     if (text === lastTextRef.current) return;
     lastTextRef.current = text;
-    debouncedSave(doc);
-  }, [doc, debouncedSave]);
+    debouncedSave(text);
+  }, [text, debouncedSave]);
 
   useEffect(() => () => {
     debouncedSave.flush();
   }, [debouncedSave]);
+}
 
-  const setCanvasSize = useCallback((canvas: ICharacterCanvas) => {
-    setDoc((prev) => ({ ...prev, canvas }));
-  }, []);
+export function useCharacterDocument(url: string, initialText: string) {
+  const { edit, select, text, ...state } = useCharacterHistory(initialText);
+  useCharacterSave(url, initialText, text);
 
-  const addLayer = useCallback((src: string) => {
-    const createdKey = deriveLayerKey(src, docRef.current.layers);
-    setDoc((prev) => addLayerToDoc(prev, createdKey, src));
-    setVisibleKeys((prev) => new Set(prev).add(createdKey));
-    setSelectedLayerKey(createdKey);
-    setSelectedPresetKey(null);
-  }, []);
+  function setCanvasSize(canvas: ICharacterCanvas) {
+    edit(({ doc }) => ({
+      doc: { ...doc, canvas },
+      step: { action: 'canvas', target: `${canvas.width} × ${canvas.height}` },
+    }));
+  }
 
-  const updateLayer = useCallback((key: string, updater: (comp: ICharacterComponent) => ICharacterComponent) => {
-    setDoc((prev) => updateLayerInDoc(prev, key, updater));
-  }, []);
-
-  const renameLayer = useCallback((oldKey: string, rawNewKey: string): boolean => {
-    const nextKey = rawNewKey.trim();
-    if (!nextKey || nextKey === oldKey) return false;
-    if (docRef.current.layers.some((layer) => layer.key === nextKey)) return false;
-
-    setDoc((prev) => renameLayerInDoc(prev, oldKey, nextKey));
-    setVisibleKeys((prev) => replaceSetKey(prev, oldKey, nextKey));
-    setSelectedLayerKey((prev) => (prev === oldKey ? nextKey : prev));
-    return true;
-  }, []);
-
-  const removeLayer = useCallback((key: string) => {
-    setDoc((prev) => removeLayerFromDoc(prev, key));
-    setVisibleKeys((prev) => deleteSetKey(prev, key));
-    setSelectedLayerKey((prev) => (prev === key ? null : prev));
-    setSelectedPresetKey(null);
-  }, []);
-
-  const reorderLayers = useCallback((fromIndex: number, toIndex: number) => {
-    setDoc((prev) => reorderLayersInDoc(prev, fromIndex, toIndex));
-    setSelectedPresetKey(null);
-  }, []);
-
-  const toggleLayerVisible = useCallback((key: string) => {
-    setVisibleKeys((prev) => toggleSetKey(prev, key));
-    setSelectedPresetKey(null);
-  }, []);
-
-  const toggleAllVisible = useCallback(() => {
-    const layers = docRef.current.layers;
-    setVisibleKeys((prev) => {
-      const allVisible = layers.length > 0 && layers.every((layer) => prev.has(layer.key));
-      return allVisible ? new Set() : new Set(layers.map((layer) => layer.key));
+  function addLayer(src: string) {
+    edit(({ doc, visibleKeys }) => {
+      const key = deriveLayerKey(src, doc.layers);
+      return {
+        doc: addLayerToDoc(doc, key, src),
+        step: { action: 'add', target: key },
+        visibleKeys: new Set(visibleKeys).add(key),
+        selectedLayerKey: key,
+        selectedPresetKey: null,
+      };
     });
-    setSelectedPresetKey(null);
-  }, []);
+  }
 
-  const selectPreset = useCallback((presetKey: string) => {
-    const keys = docRef.current.presets?.[presetKey] ?? [];
-    setVisibleKeys(new Set(keys));
-    setSelectedPresetKey(presetKey);
-  }, []);
+  const updateLayer: UpdateLayer = (key, action, updater) => {
+    edit(({ doc, lockedKeys }) => lockedKeys.has(key) ? null : {
+      doc: updateLayerInDoc(doc, key, updater),
+      step: { action, target: key },
+    });
+  };
 
-  const createPresetFromVisible = useCallback(() => {
-    const createdKey = derivePresetKey(docRef.current.presets ?? {});
-    const visible = visibleKeysRef.current;
-    setDoc((prev) => setPresetFromVisibleInDoc(prev, createdKey, visible));
-    setSelectedPresetKey(createdKey);
-  }, []);
-
-  const renamePreset = useCallback((oldKey: string, rawNewKey: string): boolean => {
+  function renameLayer(oldKey: string, rawNewKey: string): boolean {
     const nextKey = rawNewKey.trim();
-    const presets = docRef.current.presets ?? {};
-    if (!nextKey || nextKey === oldKey || Object.hasOwn(presets, nextKey)) return false;
-
-    setDoc((prev) => renamePresetInDoc(prev, oldKey, nextKey));
-    setSelectedPresetKey((prev) => (prev === oldKey ? nextKey : prev));
+    if (!nextKey || state.lockedKeys.has(oldKey) || state.doc.layers.some((layer) => layer.key === nextKey)) return false;
+    edit(({ doc, visibleKeys, selectedLayerKey }) => ({
+      doc: renameLayerInDoc(doc, oldKey, nextKey),
+      step: { action: 'rename', target: `${oldKey} → ${nextKey}` },
+      visibleKeys: replaceSetKey(visibleKeys, oldKey, nextKey),
+      selectedLayerKey: selectedLayerKey === oldKey ? nextKey : selectedLayerKey,
+    }));
     return true;
-  }, []);
+  }
 
-  const togglePresetLayer = useCallback((presetKey: string, layerKey: string) => {
-    setDoc((prev) => togglePresetLayerInDoc(prev, presetKey, layerKey));
-    setVisibleKeys((prev) => toggleSetKey(prev, layerKey));
-  }, []);
+  function removeLayer(key: string) {
+    edit(({ doc, lockedKeys, visibleKeys, selectedLayerKey }) => lockedKeys.has(key) ? null : {
+      doc: removeLayerFromDoc(doc, key),
+      step: { action: 'remove', target: key },
+      visibleKeys: deleteSetKey(visibleKeys, key),
+      selectedLayerKey: selectedLayerKey === key ? null : selectedLayerKey,
+      selectedPresetKey: null,
+    });
+  }
 
-  const removePreset = useCallback((presetKey: string) => {
-    setDoc((prev) => removePresetFromDoc(prev, presetKey));
-    setSelectedPresetKey((prev) => (prev === presetKey ? null : prev));
-  }, []);
+  function reorderLayers(fromIndex: number, toIndex: number) {
+    edit(({ doc, lockedKeys }) => {
+      const layer = doc.layers[fromIndex];
+      if (!layer || lockedKeys.has(layer.key)) return null;
+      return {
+        doc: reorderLayersInDoc(doc, fromIndex, toIndex),
+        step: { action: 'reorder', target: layer.key },
+        selectedPresetKey: null,
+      };
+    });
+  }
+
+  function toggleLayerLock(key: string) {
+    edit(({ lockedKeys }) => ({
+      lockedKeys: toggleSetKey(lockedKeys, key),
+      step: { action: lockedKeys.has(key) ? 'unlock' : 'lock', target: key },
+    }));
+  }
+
+  function toggleLayerVisible(key: string) {
+    edit(({ visibleKeys }) => ({
+      visibleKeys: toggleSetKey(visibleKeys, key),
+      step: { action: visibleKeys.has(key) ? 'hide' : 'show', target: key },
+      selectedPresetKey: null,
+    }));
+  }
+
+  function toggleAllVisible() {
+    edit(({ doc, visibleKeys }) => {
+      if (!doc.layers.length) return null;
+      const allVisible = doc.layers.every((layer) => visibleKeys.has(layer.key));
+      return {
+        visibleKeys: allVisible ? new Set<string>() : new Set(doc.layers.map((layer) => layer.key)),
+        step: { action: allVisible ? 'hideAll' : 'showAll' },
+        selectedPresetKey: null,
+      };
+    });
+  }
+
+  function selectPreset(selectedPresetKey: string) {
+    select({ visibleKeys: new Set(state.doc.presets?.[selectedPresetKey]), selectedPresetKey });
+  }
+
+  function createPresetFromVisible() {
+    edit(({ doc, visibleKeys }) => {
+      const key = derivePresetKey(doc.presets ?? {});
+      return {
+        doc: setPresetFromVisibleInDoc(doc, key, visibleKeys),
+        step: { action: 'addPreset', target: key },
+        selectedPresetKey: key,
+      };
+    });
+  }
+
+  function renamePreset(oldKey: string, rawNewKey: string): boolean {
+    const nextKey = rawNewKey.trim();
+    if (!nextKey || Object.hasOwn(state.doc.presets ?? {}, nextKey)) return false;
+    edit(({ doc, selectedPresetKey }) => ({
+      doc: renamePresetInDoc(doc, oldKey, nextKey),
+      step: { action: 'renamePreset', target: `${oldKey} → ${nextKey}` },
+      selectedPresetKey: selectedPresetKey === oldKey ? nextKey : selectedPresetKey,
+    }));
+    return true;
+  }
+
+  function togglePresetLayer(presetKey: string, layerKey: string) {
+    edit(({ doc, visibleKeys }) => ({
+      doc: togglePresetLayerInDoc(doc, presetKey, layerKey),
+      step: { action: 'editPreset', target: `${presetKey} · ${layerKey}` },
+      visibleKeys: toggleSetKey(visibleKeys, layerKey),
+    }));
+  }
+
+  function removePreset(presetKey: string) {
+    edit(({ doc, selectedPresetKey }) => ({
+      doc: removePresetFromDoc(doc, presetKey),
+      step: { action: 'removePreset', target: presetKey },
+      selectedPresetKey: selectedPresetKey === presetKey ? null : selectedPresetKey,
+    }));
+  }
 
   return {
-    doc,
-    selectedLayerKey,
-    setSelectedLayerKey,
-    visibleKeys,
-    selectedPresetKey,
+    ...state,
+    setSelectedLayerKey: (selectedLayerKey: string | null) => select({ selectedLayerKey }),
     setCanvasSize,
     addLayer,
     updateLayer,
     renameLayer,
     removeLayer,
     reorderLayers,
+    toggleLayerLock,
     toggleLayerVisible,
     toggleAllVisible,
     selectPreset,

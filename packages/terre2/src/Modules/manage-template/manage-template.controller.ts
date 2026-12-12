@@ -17,11 +17,17 @@ import { WebgalFsService } from '../webgal-fs/webgal-fs.service';
 import {
   CreateTemplateDto,
   GetStyleByClassNameDto,
+  ImportScreenVariantDto,
+  ImportScreenVariantResponseDto,
   ImportTemplateDto,
   OutputTemplateDto,
+  SwitchScreenVariantDto,
   TemplateConfigDto,
   TemplateInfoDto,
+  TemplateScreensResponseDto,
   UpdateTemplateConfigDto,
+  UpgradeGameTemplateDto,
+  UpgradeTemplateDto,
 } from './manage-template.dto';
 import {
   ApiTags,
@@ -89,6 +95,9 @@ export class ManageTemplateController {
         return { status: 'failed', message: 'Failed to create template.' };
       }
     } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       console.error('Error creating template:', error);
       throw new HttpException(
         { status: 'error', message: 'Internal server error.' },
@@ -353,5 +362,85 @@ export class ManageTemplateController {
       return false;
     }
     return await this.manageTemplate.importTemplate(file.buffer);
+  }
+
+  @Get('screens/:templateDir')
+  @ApiOperation({ summary: 'Get template screen slots and variants' })
+  @ApiResponse({
+    status: 200,
+    type: TemplateScreensResponseDto,
+    description: 'Returned template screen slots and available variants.',
+  })
+  async getTemplateScreens(
+    @Param('templateDir') templateDir: string,
+  ): Promise<TemplateScreensResponseDto> {
+    return this.manageTemplate.getTemplateScreens(templateDir);
+  }
+
+  @Put('switchScreenVariant')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'Switch active variant for a UI screen slot' })
+  @ApiResponse({
+    status: 200,
+    type: TemplateConfigDto,
+    description: 'Updated template configuration after switching variant.',
+  })
+  async switchScreenVariant(
+    @Body() dto: SwitchScreenVariantDto,
+  ): Promise<TemplateConfigDto> {
+    return this.manageTemplate.switchScreenVariant(dto);
+  }
+
+  @Post('importScreenVariant')
+  @HttpCode(200)
+  @UseInterceptors(FileInterceptor('file'))
+  @ApiOperation({ summary: 'Import a custom UI screen variant zip package' })
+  @ApiResponse({
+    status: 200,
+    type: ImportScreenVariantResponseDto,
+    description: 'Imported custom UI screen variant.',
+  })
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({ type: ImportScreenVariantDto })
+  async importScreenVariant(
+    @Body() dto: ImportScreenVariantDto,
+    @UploadedFile() file?: { buffer?: Buffer; originalname?: string },
+  ): Promise<ImportScreenVariantResponseDto> {
+    return this.manageTemplate.importScreenVariant(
+      file,
+      dto.templateDir,
+      dto.screen,
+      dto.variantId,
+    );
+  }
+
+  @Post('upgradeTemplate')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'Upgrade a legacy template to WebGAL 4.7 format' })
+  @ApiResponse({
+    status: 200,
+    type: TemplateConfigDto,
+    description: 'Upgraded template configuration.',
+  })
+  async upgradeTemplate(
+    @Body() dto: UpgradeTemplateDto,
+  ): Promise<TemplateConfigDto> {
+    return this.manageTemplate.upgradeTemplate(dto.templateDir);
+  }
+
+  @Post('upgradeGameTemplate')
+  @HttpCode(200)
+  @ApiOperation({
+    summary: "Upgrade a game's legacy template to WebGAL 4.7 format",
+  })
+  @ApiResponse({
+    status: 200,
+    type: TemplateConfigDto,
+    description: 'Upgraded game template configuration.',
+  })
+  async upgradeGameTemplate(
+    @Body() dto: UpgradeGameTemplateDto,
+  ): Promise<TemplateConfigDto> {
+    return this.manageTemplate.upgradeGameTemplate(dto.gameDir);
   }
 }

@@ -20,7 +20,7 @@ interface ILayerTransformGizmoProps {
   view: IViewportState;
   viewportRef: RefObject<HTMLDivElement>;
   onStartInteract: () => void;
-  onUpdate: (updater: (comp: ICharacterComponent) => ICharacterComponent) => void;
+  onUpdate: (action: GizmoDragState['kind'], updater: (comp: ICharacterComponent) => ICharacterComponent) => void;
 }
 
 /**
@@ -86,12 +86,12 @@ export function LayerTransformGizmo(props: ILayerTransformGizmoProps) {
     event.stopPropagation();
     if (drag.kind === 'rotate') {
       const rotation = computeNextRotation(stage, drag, event.shiftKey);
-      onUpdate((prev) => ({ ...prev, rotation }));
+      onUpdate(drag.kind, (prev) => ({ ...prev, rotation }));
       return;
     }
     const box = computeResizedBox(stage, drag);
     const isCorner = drag.hx !== 0 && drag.hy !== 0;
-    onUpdate((prev) =>
+    onUpdate(drag.kind, (prev) =>
       applyResizedComponent(prev, box, { isCorner, uniformScale: drag.uniformScale, naturalSize }),
     );
   };

@@ -182,7 +182,7 @@ export function SettingsTab() {
             <IconWithTextItem
               onClick={toggleCascaderDelimiter}
               icon={<SplitVertical20Regular />}
-              text={isCascaderDelimitersCustomizable ? t`启用` : t`关闭`}
+              text={isCascaderDelimitersCustomizable ? t`启用` : t`禁用`}
             />
             {isCascaderDelimitersCustomizable && (
               <div className={s.cascaderPicker}>

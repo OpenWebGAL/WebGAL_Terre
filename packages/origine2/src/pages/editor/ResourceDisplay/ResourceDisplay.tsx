@@ -1,4 +1,5 @@
 import React from "react";
+import {t} from "@lingui/macro";
 import styles from "./resourceDisplay.module.scss";
 import {AnimationFileEditor} from "@/pages/editor/AnimationEditor/AnimationFileEditor";
 
@@ -20,25 +21,25 @@ function getComponent(resourceType: ResourceType, resourceUrl: string) {
 
   switch (resourceType) {
   case ResourceType.Image:
-    return () => <img className={[styles.asset, styles.mosaicBg].join(' ')} src={url} alt="Resource"/>;
+    return () => <img className={[styles.asset, styles.mosaicBg].join(' ')} src={url} alt={t`素材`}/>;
   case ResourceType.Video:
     return () => (
       <video className={[styles.asset, styles.mosaicBg].join(' ')} controls>
         <source src={url} type="video/mp4"/>
-          Your browser does not support the video tag.
+        {t`当前浏览器不支持视频播放。`}
       </video>
     );
   case ResourceType.Audio:
     return () => (
       <audio controls>
         <source src={url} type={url.toLowerCase().endsWith(".opus") ? "audio/ogg" : "audio/mpeg"}/>
-          Your browser does not support the audio tag.
+        {t`当前浏览器不支持音频播放。`}
       </audio>
     );
   case ResourceType.Animation:
     return () => <AnimationFileEditor url={url} />;
   default:
-    return () => <div>Invalid resource type</div>;
+    return () => <div>{t`无效的资源类型`}</div>;
   }
 }
 

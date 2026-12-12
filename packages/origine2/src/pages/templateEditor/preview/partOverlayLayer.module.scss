@@ -1,0 +1,40 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hitbox {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--blue-sky-50pct);
+    background: var(--primary-5pct);
+  }
+}
+
+.hitboxInteracting {
+  pointer-events: none;
+
+  &:hover {
+    border-color: transparent;
+    background: transparent;
+  }
+}
+
+.hitboxReadonly {
+  border: 1px dashed var(--warning);
+  background: transparent;
+  pointer-events: none;
+}
+
+.moveTarget {
+  position: absolute;
+  box-sizing: border-box;
+  outline: none;
+  pointer-events: auto;
+  cursor: move;
+}

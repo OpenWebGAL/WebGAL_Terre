@@ -207,7 +207,7 @@ export function SettingsShortcutGrid({ onOpenSettings }: { onOpenSettings?: () =
       <SettingTile
         icon={<Settings20Regular />}
         title={t`自定义级联选择器分隔符`}
-        description={isCascaderDelimitersCustomizable ? t`启用` : t`关闭`}
+        description={isCascaderDelimitersCustomizable ? t`启用` : t`禁用`}
         active={isCascaderDelimitersCustomizable}
         onClick={() => {
           const next = !isCascaderDelimitersCustomizable;
@@ -257,7 +257,7 @@ export function AppSettingsDialog({ open, onOpenChange }: AppSettingsDialogProps
           <DialogTitle
             action={
               <DialogTrigger action="close">
-                <Button appearance="subtle" aria-label={t`关闭`} icon={<DismissIcon />} />
+                <Button appearance="subtle" aria-label={t({ message: '关闭', context: 'dismiss' })} icon={<DismissIcon />} />
               </DialogTrigger>
             }
           >

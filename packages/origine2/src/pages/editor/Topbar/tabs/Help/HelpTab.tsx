@@ -12,7 +12,7 @@ export function HelpTab() {
     <TabItem title={t`帮助`}>
       <IconWithTextItem
         onClick={()=>window.open("https://docs.openwebgal.com/", "_blank")}
-        icon={<QuestionIcon aria-label="Help" className={s.helpIconColor}/>} text={t`帮助`}
+        icon={<QuestionIcon aria-label={t`帮助`} className={s.helpIconColor}/>} text={t`帮助`}
       />
     </TabItem>
   </TopbarTab>;
