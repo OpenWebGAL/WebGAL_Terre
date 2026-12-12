@@ -14,14 +14,14 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: @lingui/cli\n"
 
-msgid "游戏目录不能以句点或空格结尾。"
-msgstr "游戏目录不能以句点或空格结尾。"
-
-msgid "模板目录不能以句点或空格结尾。"
-msgstr "模板目录不能以句点或空格结尾。"
-
 msgid ";注释"
 msgstr ";注释"
+
+msgid "[主线]"
+msgstr "[主线]"
+
+msgid "[支线]"
+msgstr "[支线]"
 
 msgid "*设置拾色器后，点击此按钮以保存更改"
 msgstr "*设置拾色器后，点击此按钮以保存更改"
@@ -290,6 +290,9 @@ msgstr "为立绘或背景图片设置多段动画效果"
 msgid "为立绘或背景图片调用动画效果"
 msgstr "为立绘或背景图片调用动画效果"
 
+msgid "主线剧情"
+msgstr "主线剧情"
+
 msgid "主页"
 msgstr "主页"
 
@@ -500,6 +503,10 @@ msgstr "关于"
 msgid "关联立绘"
 msgstr "关联立绘"
 
+msgctxt "dismiss"
+msgid "关闭"
+msgstr "关闭"
+
 msgid "关闭"
 msgstr "关闭"
 
@@ -662,6 +669,9 @@ msgstr "动画帧控制"
 msgid "动画编辑器"
 msgstr "动画编辑器"
 
+msgid "动画预览"
+msgstr "动画预览"
+
 msgid "包含"
 msgstr "包含"
 
@@ -691,6 +701,10 @@ msgstr "即将把用户数据迁移到新的目录。文件较多时可能需要
 
 msgid "即将把用户数据迁移回默认目录。文件较多时可能需要一些时间。"
 msgstr "即将把用户数据迁移回默认目录。文件较多时可能需要一些时间。"
+
+msgctxt "edit history"
+msgid "历史记录"
+msgstr "历史记录"
 
 msgid "历史记录"
 msgstr "历史记录"
@@ -1100,6 +1114,9 @@ msgstr "居中"
 msgid "居中对齐"
 msgstr "居中对齐"
 
+msgid "展开全部"
+msgstr "展开全部"
+
 msgid "展开样式区"
 msgstr "展开样式区"
 
@@ -1237,6 +1254,12 @@ msgstr "当前模板为旧版格式（{versionText}）"
 
 msgid "当前没有检测到可迁移内容，但新版本已经切换为用户数据目录。"
 msgstr "当前没有检测到可迁移内容，但新版本已经切换为用户数据目录。"
+
+msgid "当前浏览器不支持视频播放。"
+msgstr "当前浏览器不支持视频播放。"
+
+msgid "当前浏览器不支持音频播放。"
+msgstr "当前浏览器不支持音频播放。"
 
 msgid "当前游戏使用的模板（{templateLabel}，{templateVersionLabel}）为旧版格式，当前引擎（v{engineVersionLabel}）已不再兼容旧版模板，预览暂时回退至默认界面。"
 msgstr "当前游戏使用的模板（{templateLabel}，{templateVersionLabel}）为旧版格式，当前引擎（v{engineVersionLabel}）已不再兼容旧版模板，预览暂时回退至默认界面。"
@@ -1448,6 +1471,12 @@ msgstr "操作"
 msgid "操作失败"
 msgstr "操作失败"
 
+msgid "支线{0}"
+msgstr "支线{0}"
+
+msgid "收起全部"
+msgstr "收起全部"
+
 msgid "收起样式区"
 msgstr "收起样式区"
 
@@ -1631,6 +1660,9 @@ msgstr "无"
 msgid "无匹配选项"
 msgstr "无匹配选项"
 
+msgid "无效的资源类型"
+msgstr "无效的资源类型"
+
 msgid "日语"
 msgstr "日语"
 
@@ -1766,6 +1798,9 @@ msgstr "未选择"
 msgid "未选择图层"
 msgstr "未选择图层"
 
+msgid "未选择场景"
+msgstr "未选择场景"
+
 msgid "未选择跳转目标"
 msgstr "未选择跳转目标"
 
@@ -1879,6 +1914,9 @@ msgstr "模板已升级为 4.7 格式"
 
 msgid "模板目录"
 msgstr "模板目录"
+
+msgid "模板目录不能以句点或空格结尾。"
+msgstr "模板目录不能以句点或空格结尾。"
 
 msgid "模糊"
 msgstr "模糊"
@@ -2012,6 +2050,9 @@ msgstr "添加或切换指定位置的角色"
 msgid "添加新行"
 msgstr "添加新行"
 
+msgid "添加新语句"
+msgstr "添加新语句"
+
 msgid "添加根节点"
 msgstr "添加根节点"
 
@@ -2078,6 +2119,9 @@ msgstr "游戏控制"
 msgid "游戏目录"
 msgstr "游戏目录"
 
+msgid "游戏目录不能以句点或空格结尾。"
+msgstr "游戏目录不能以句点或空格结尾。"
+
 msgid "游戏简介"
 msgstr "游戏简介"
 
@@ -2101,6 +2145,9 @@ msgstr "点击下方升级按钮即可将其转换为 4.7 模板：系统会保�
 
 msgid "点击或拖拽文件至此上传"
 msgstr "点击或拖拽文件至此上传"
+
+msgid "点击编辑节点名称"
+msgstr "点击编辑节点名称"
 
 msgid "点状电影滤镜"
 msgstr "点状电影滤镜"
@@ -2483,6 +2530,9 @@ msgstr "舞台对象控制"
 msgid "舞台画面"
 msgstr "舞台画面"
 
+msgid "节点 {nextNodeId}"
+msgstr "节点 {nextNodeId}"
+
 msgid "节点操作"
 msgstr "节点操作"
 
@@ -2773,6 +2823,9 @@ msgstr "返回值写入"
 
 msgid "返回模板列表"
 msgstr "返回模板列表"
+
+msgid "返回项目列表"
+msgstr "返回项目列表"
 
 msgid "进出场动画"
 msgstr "进出场动画"

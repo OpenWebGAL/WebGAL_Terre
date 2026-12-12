@@ -14,14 +14,14 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: @lingui/cli\n"
 
-msgid "游戏目录不能以句点或空格结尾。"
-msgstr "ゲームディレクトリ名の末尾にピリオドや空白は使用できません。"
-
-msgid "模板目录不能以句点或空格结尾。"
-msgstr "テンプレートディレクトリ名の末尾にピリオドや空白は使用できません。"
-
 msgid ";注释"
 msgstr ";コメント"
+
+msgid "[主线]"
+msgstr "[本編]"
+
+msgid "[支线]"
+msgstr "[サブ]"
 
 msgid "*设置拾色器后，点击此按钮以保存更改"
 msgstr "*カラーピッカー設定後、このボタンで保存"
@@ -290,6 +290,9 @@ msgstr "立ち絵や背景画像に複数のアニメーション効果を設定
 msgid "为立绘或背景图片调用动画效果"
 msgstr "立ち絵や背景画像にアニメーション効果を適用する"
 
+msgid "主线剧情"
+msgstr "メインストーリー"
+
 msgid "主页"
 msgstr "WebGALホーム"
 
@@ -426,7 +429,7 @@ msgid "修改游戏图标"
 msgstr "ゲームアイコンの変更"
 
 msgid "修改预设"
-msgstr ""
+msgstr "プリセットを編集"
 
 msgid "修改颜色"
 msgstr "色を変更する"
@@ -500,8 +503,12 @@ msgstr "About"
 msgid "关联立绘"
 msgstr "関連する立ち絵"
 
+msgctxt "dismiss"
 msgid "关闭"
-msgstr "閉鎖中"
+msgstr "閉じる"
+
+msgid "关闭"
+msgstr "オフ"
 
 msgid "关闭小头像"
 msgstr "アバターを非表示"
@@ -600,7 +607,7 @@ msgid "创建新游戏"
 msgstr "新しいゲームを作成"
 
 msgid "初始状态"
-msgstr ""
+msgstr "初期状態"
 
 msgid "删除"
 msgstr "削除"
@@ -662,6 +669,9 @@ msgstr "フレームコントロール"
 msgid "动画编辑器"
 msgstr "アニメーションエディタ"
 
+msgid "动画预览"
+msgstr "アニメーションプレビュー"
+
 msgid "包含"
 msgstr "収める"
 
@@ -691,6 +701,10 @@ msgstr "ユーザーデータを新しいディレクトリへ移行します。
 
 msgid "即将把用户数据迁移回默认目录。文件较多时可能需要一些时间。"
 msgstr "ユーザーデータを既定のディレクトリへ戻します。ファイルが多い場合は時間がかかることがあります。"
+
+msgctxt "edit history"
+msgid "历史记录"
+msgstr "履歴"
 
 msgid "历史记录"
 msgstr "バックログ"
@@ -831,7 +845,7 @@ msgid "图像"
 msgstr "画像"
 
 msgid "图层"
-msgstr ""
+msgstr "レイヤー"
 
 msgid "图层组合"
 msgstr "レイヤー構成"
@@ -1100,6 +1114,9 @@ msgstr "中央揃え"
 msgid "居中对齐"
 msgstr "中央揃え"
 
+msgid "展开全部"
+msgstr "すべて展開"
+
 msgid "展开样式区"
 msgstr "スタイルパネルを展開"
 
@@ -1203,7 +1220,7 @@ msgid "建议先将其升级为 4.7 模板后再继续应用（旧版 Stage、UI
 msgstr "適用する前に 4.7 形式へアップグレードすることをおすすめします（既存の Stage・UI フォルダは legacy-backup にバックアップされます）。"
 
 msgid "开启"
-msgstr "有効化"
+msgstr "オン"
 
 msgid "开启时，关键帧中的值基于对象当前的状态计算，例如位置、旋转为相加，缩放为相乘；关闭时均为绝对值。可在属性的菜单中修改计算方式。"
 msgstr "オンの場合、キーフレームの値はオブジェクトの現在の状態を基準に計算されます（位置・回転は加算、スケールは乗算など）。オフの場合はすべて絶対値になります。計算方法は各プロパティのメニューで変更できます。"
@@ -1237,6 +1254,12 @@ msgstr "旧形式のテンプレート（{versionText}）"
 
 msgid "当前没有检测到可迁移内容，但新版本已经切换为用户数据目录。"
 msgstr "移行可能な内容は検出されませんでしたが、このバージョンではユーザーデータディレクトリへ切り替わっています。"
+
+msgid "当前浏览器不支持视频播放。"
+msgstr "お使いのブラウザーでは動画を再生できません。"
+
+msgid "当前浏览器不支持音频播放。"
+msgstr "お使いのブラウザーでは音声を再生できません。"
 
 msgid "当前游戏使用的模板（{templateLabel}，{templateVersionLabel}）为旧版格式，当前引擎（v{engineVersionLabel}）已不再兼容旧版模板，预览暂时回退至默认界面。"
 msgstr "現在のゲームで使用されているテンプレート（{templateLabel}、{templateVersionLabel}）は旧形式です。現在のエンジン（v{engineVersionLabel}）は旧形式テンプレートに非対応のため、デフォルト UI にフォールバックしています。"
@@ -1425,7 +1448,7 @@ msgid "搜索选项"
 msgstr "検索オプション"
 
 msgid "撤销"
-msgstr ""
+msgstr "元に戻す"
 
 msgid "播放"
 msgstr "再生"
@@ -1447,6 +1470,12 @@ msgstr "操作"
 
 msgid "操作失败"
 msgstr "操作に失敗しました"
+
+msgid "支线{0}"
+msgstr "サブストーリー{0}"
+
+msgid "收起全部"
+msgstr "すべて折りたたむ"
 
 msgid "收起样式区"
 msgstr "スタイルパネルを折りたたむ"
@@ -1623,13 +1652,16 @@ msgid "旋转（角度）"
 msgstr "回転(かくど)"
 
 msgid "旋转图层"
-msgstr ""
+msgstr "レイヤーを回転"
 
 msgid "无"
 msgstr "Null"
 
 msgid "无匹配选项"
 msgstr "一致するオプションがありません"
+
+msgid "无效的资源类型"
+msgstr "無効なアセット形式です"
 
 msgid "日语"
 msgstr "日本語"
@@ -1737,7 +1769,7 @@ msgid "替换同目标动画"
 msgstr "同じ対象のアニメーションを置換"
 
 msgid "替换素材"
-msgstr ""
+msgstr "素材を差し替え"
 
 msgid "未命名模板"
 msgstr "無題のテンプレート"
@@ -1765,6 +1797,9 @@ msgstr "未選択"
 
 msgid "未选择图层"
 msgstr "レイヤー未選択"
+
+msgid "未选择场景"
+msgstr "シーン未選択"
 
 msgid "未选择跳转目标"
 msgstr "ジャンプ先が選択されていません"
@@ -1879,6 +1914,9 @@ msgstr "テンプレートを 4.7 形式にアップグレードしました"
 
 msgid "模板目录"
 msgstr "テンプレートディレクトリ"
+
+msgid "模板目录不能以句点或空格结尾。"
+msgstr "テンプレートディレクトリ名の末尾にピリオドや空白は使用できません。"
 
 msgid "模糊"
 msgstr "ぼやける"
@@ -2012,6 +2050,9 @@ msgstr "指定位置のキャラクターを追加または切り替える"
 msgid "添加新行"
 msgstr "新しい行を追加"
 
+msgid "添加新语句"
+msgstr "新しいステートメントを追加"
+
 msgid "添加根节点"
 msgstr "ルートノードを追加"
 
@@ -2078,6 +2119,9 @@ msgstr "ゲームコントロール"
 msgid "游戏目录"
 msgstr "ゲームディレクトリ"
 
+msgid "游戏目录不能以句点或空格结尾。"
+msgstr "ゲームディレクトリ名の末尾にピリオドや空白は使用できません。"
+
 msgid "游戏简介"
 msgstr "ゲーム概要"
 
@@ -2101,6 +2145,9 @@ msgstr "下のボタンから 4.7 形式へ変換できます。既存のフォ�
 
 msgid "点击或拖拽文件至此上传"
 msgstr "ここまでクリックかドラッグでアップロードします"
+
+msgid "点击编辑节点名称"
+msgstr "クリックしてノード名を編集"
 
 msgid "点状电影滤镜"
 msgstr "ドット映画"
@@ -2244,7 +2291,7 @@ msgid "移动到回收站失败"
 msgstr "ゴミ箱への移動に失敗しました"
 
 msgid "移动图层"
-msgstr ""
+msgstr "レイヤーを移動"
 
 msgid "移除属性"
 msgstr "プロパティを削除"
@@ -2394,7 +2441,7 @@ msgid "缩放（Ctrl + 滚轮）"
 msgstr "ズーム（Ctrl + ホイール）"
 
 msgid "缩放图层"
-msgstr ""
+msgstr "レイヤーを拡大・縮小"
 
 msgid "网格视图"
 msgstr "グリッドビュー"
@@ -2483,6 +2530,9 @@ msgstr "ステージオブジェクトコントロール"
 msgid "舞台画面"
 msgstr "ステージ画面"
 
+msgid "节点 {nextNodeId}"
+msgstr "ノード {nextNodeId}"
+
 msgid "节点操作"
 msgstr "ノード操作"
 
@@ -2562,7 +2612,7 @@ msgid "解锁名称"
 msgstr "CG/BGMの名前"
 
 msgid "解锁图层"
-msgstr ""
+msgstr "レイヤーのロックを解除"
 
 msgid "解锁成就"
 msgstr "実績を解除"
@@ -2646,10 +2696,10 @@ msgid "调整前景图片"
 msgstr "前景画像のリサイズ"
 
 msgid "调整图层顺序"
-msgstr ""
+msgstr "レイヤーの順序を変更"
 
 msgid "调整画布大小"
-msgstr ""
+msgstr "キャンバスサイズを変更"
 
 msgid "调整背景图片"
 msgstr "背景画像のリサイズ"
@@ -2773,6 +2823,9 @@ msgstr "戻り値の書き込み先"
 
 msgid "返回模板列表"
 msgstr "テンプレート一覧に戻る"
+
+msgid "返回项目列表"
+msgstr "プロジェクト一覧に戻る"
 
 msgid "进出场动画"
 msgstr "入退場アニメーション"
@@ -2910,13 +2963,13 @@ msgid "配置目录"
 msgstr "設定ディレクトリ"
 
 msgid "重做"
-msgstr ""
+msgstr "やり直す"
 
 msgid "重命名"
 msgstr "名前を変更"
 
 msgid "重命名图层"
-msgstr ""
+msgstr "レイヤー名を変更"
 
 msgid "重命名模板目录"
 msgstr "テンプレート名変更"
@@ -2925,7 +2978,7 @@ msgid "重命名游戏目录"
 msgstr "ゲームディレクトリ名変更"
 
 msgid "重命名预设"
-msgstr ""
+msgstr "プリセット名を変更"
 
 msgid "重置旋转"
 msgstr "回転をリセット"
@@ -2958,7 +3011,7 @@ msgid "鉴赏音乐"
 msgstr "BGM鑑賞"
 
 msgid "锁定图层"
-msgstr ""
+msgstr "レイヤーをロック"
 
 msgid "长效"
 msgstr "長期"

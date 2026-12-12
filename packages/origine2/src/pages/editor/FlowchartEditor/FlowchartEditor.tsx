@@ -109,7 +109,7 @@ function FlowchartEditorContent() {
         // 初始化默认主线流程图
         const defaultFlowchart: IFlowchart = {
           id: 'main',
-          name: '主线剧情',
+          name: t`主线剧情`,
           type: 'main',
           nodes: [],
           edges: []
@@ -124,7 +124,7 @@ function FlowchartEditorContent() {
       // 初始化默认主线流程图
       const defaultFlowchart: IFlowchart = {
         id: 'main',
-        name: '主线剧情',
+        name: t`主线剧情`,
         type: 'main',
         nodes: [],
         edges: []
@@ -320,7 +320,7 @@ function FlowchartEditorContent() {
       type: 'custom',  // 使用 custom 类型以使用我们的 CustomNode 组件
       position: { x: 250, y: nodes.length * 120 },
       data: {
-        label: isRoot ? t`开始` : `节点 ${nextNodeId}`,
+        label: isRoot ? t`开始` : t`节点 ${nextNodeId}`,
         sceneName: '',
         isRoot: isRoot,
       },
@@ -417,7 +417,7 @@ function FlowchartEditorContent() {
               >
                 <div className={styles.flowchartInfo} onClick={() => switchFlowchart(f.id)}>
                   <span className={styles.flowchartType}>
-                    {f.type === 'main' ? '[主线]' : '[支线]'}
+                    {f.type === 'main' ? t`[主线]` : t`[支线]`}
                   </span>
                   {isEditingName && f.id === currentFlowchartId ? (
                     <Input
@@ -475,7 +475,7 @@ function FlowchartEditorContent() {
             icon={<AddIcon />}
             onClick={() => {
               const characterFlowcharts = flowcharts.filter(f => f.type === 'character');
-              const name = `支线${characterFlowcharts.length + 1}`;
+              const name = t`支线${characterFlowcharts.length + 1}`;
               createFlowchart(name, 'character');
               // 创建后立即进入编辑状态
               setTimeout(() => {

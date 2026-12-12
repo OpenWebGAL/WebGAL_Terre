@@ -78,7 +78,7 @@ export function ViewTab() {
           <IconWithTextItem
             onClick={() => updateIsUseFontOptimization(!isUseFontOptimization)}
             icon={isUseFontOptimization ? <TextEffectsRegular className={s.iconColor} /> : <TextEffectsFilled className={s.iconColor} />}
-            text={isUseFontOptimization ? t`启用` : t`关闭`}
+            text={isUseFontOptimization ? t`启用` : t`禁用`}
           />
         </div>
       </Tooltip>

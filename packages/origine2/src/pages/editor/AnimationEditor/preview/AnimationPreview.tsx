@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Spinner } from '@fluentui/react-components';
+import { t } from '@lingui/macro';
 import type { JsonValue } from '@webgal/editor-preview-protocol';
 import useEditorStore from '@/store/useEditorStore';
 import { useDedicatedPreview } from './useDedicatedPreview';
@@ -43,7 +44,7 @@ export function AnimationPreview({ animation, time, settings }: IAnimationPrevie
   return (
     <div className={styles.preview}>
       {/* eslint-disable-next-line react/iframe-missing-sandbox */}
-      <iframe ref={iframeRef} className={styles.frame} src={`/games/${gameDir}`} title="animation-preview" />
+      <iframe ref={iframeRef} className={styles.frame} src={`/games/${gameDir}`} title={t`动画预览`} />
       {!isReady && <Spinner className={styles.loading} size="small" />}
     </div>
   );

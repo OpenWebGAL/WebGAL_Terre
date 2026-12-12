@@ -14,14 +14,14 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: @lingui/cli\n"
 
-msgid "游戏目录不能以句点或空格结尾。"
-msgstr "The game directory name cannot end with a dot or a space."
-
-msgid "模板目录不能以句点或空格结尾。"
-msgstr "The template directory name cannot end with a dot or a space."
-
 msgid ";注释"
 msgstr "Comment"
+
+msgid "[主线]"
+msgstr "[Main]"
+
+msgid "[支线]"
+msgstr "[Side]"
 
 msgid "*设置拾色器后，点击此按钮以保存更改"
 msgstr "*Click this button to save changes after setting color picker"
@@ -290,6 +290,9 @@ msgstr "Set multiple animations for figure or background"
 msgid "为立绘或背景图片调用动画效果"
 msgstr "Call animation for figure or background"
 
+msgid "主线剧情"
+msgstr "Main story"
+
 msgid "主页"
 msgstr "WebGAL Home"
 
@@ -426,7 +429,7 @@ msgid "修改游戏图标"
 msgstr "Change game icon"
 
 msgid "修改预设"
-msgstr ""
+msgstr "Edit preset"
 
 msgid "修改颜色"
 msgstr "Edit Color"
@@ -500,8 +503,12 @@ msgstr "About"
 msgid "关联立绘"
 msgstr "Associated figure"
 
+msgctxt "dismiss"
 msgid "关闭"
-msgstr "Disabled"
+msgstr "Close"
+
+msgid "关闭"
+msgstr "Off"
 
 msgid "关闭小头像"
 msgstr "Hide the avatar"
@@ -600,7 +607,7 @@ msgid "创建新游戏"
 msgstr "Create new game"
 
 msgid "初始状态"
-msgstr ""
+msgstr "Initial state"
 
 msgid "删除"
 msgstr "Delete"
@@ -662,6 +669,9 @@ msgstr "Frame control"
 msgid "动画编辑器"
 msgstr "Animation editor"
 
+msgid "动画预览"
+msgstr "Animation preview"
+
 msgid "包含"
 msgstr "Contain"
 
@@ -691,6 +701,10 @@ msgstr "User data will be migrated to the new directory. This may take some time
 
 msgid "即将把用户数据迁移回默认目录。文件较多时可能需要一些时间。"
 msgstr "User data will be migrated back to the default directory. This may take some time if there are many files."
+
+msgctxt "edit history"
+msgid "历史记录"
+msgstr "History"
 
 msgid "历史记录"
 msgstr "Backlog"
@@ -831,7 +845,7 @@ msgid "图像"
 msgstr "Image"
 
 msgid "图层"
-msgstr ""
+msgstr "Layers"
 
 msgid "图层组合"
 msgstr "Layer combination"
@@ -1100,6 +1114,9 @@ msgstr "Center"
 msgid "居中对齐"
 msgstr "Center Align"
 
+msgid "展开全部"
+msgstr "Expand all"
+
 msgid "展开样式区"
 msgstr "Expand style panel"
 
@@ -1237,6 +1254,12 @@ msgstr "Legacy Template Format ({versionText})"
 
 msgid "当前没有检测到可迁移内容，但新版本已经切换为用户数据目录。"
 msgstr "No migratable content was detected, but this version has switched to the user data directory."
+
+msgid "当前浏览器不支持视频播放。"
+msgstr "Your browser does not support video playback."
+
+msgid "当前浏览器不支持音频播放。"
+msgstr "Your browser does not support audio playback."
 
 msgid "当前游戏使用的模板（{templateLabel}，{templateVersionLabel}）为旧版格式，当前引擎（v{engineVersionLabel}）已不再兼容旧版模板，预览暂时回退至默认界面。"
 msgstr "The template used by this game ({templateLabel}, {templateVersionLabel}) is in a legacy format. The current engine (v{engineVersionLabel}) no longer supports legacy templates and has fallen back to the default UI."
@@ -1425,7 +1448,7 @@ msgid "搜索选项"
 msgstr "Search options"
 
 msgid "撤销"
-msgstr ""
+msgstr "Undo"
 
 msgid "播放"
 msgstr "Play"
@@ -1447,6 +1470,12 @@ msgstr "Operation"
 
 msgid "操作失败"
 msgstr "Operation failed"
+
+msgid "支线{0}"
+msgstr "Side story {0}"
+
+msgid "收起全部"
+msgstr "Collapse all"
 
 msgid "收起样式区"
 msgstr "Collapse style panel"
@@ -1623,13 +1652,16 @@ msgid "旋转（角度）"
 msgstr "Rotation(angle)"
 
 msgid "旋转图层"
-msgstr ""
+msgstr "Rotate layer"
 
 msgid "无"
 msgstr "None"
 
 msgid "无匹配选项"
 msgstr "No matching options"
+
+msgid "无效的资源类型"
+msgstr "Invalid asset type"
 
 msgid "日语"
 msgstr "Japanese"
@@ -1737,7 +1769,7 @@ msgid "替换同目标动画"
 msgstr "Replace animation on same target"
 
 msgid "替换素材"
-msgstr ""
+msgstr "Replace asset"
 
 msgid "未命名模板"
 msgstr "Unnamed Template"
@@ -1765,6 +1797,9 @@ msgstr "Not selected"
 
 msgid "未选择图层"
 msgstr "No layer selected"
+
+msgid "未选择场景"
+msgstr "No scene selected"
 
 msgid "未选择跳转目标"
 msgstr "No jump target selected"
@@ -1879,6 +1914,9 @@ msgstr "Template upgraded to 4.7 format"
 
 msgid "模板目录"
 msgstr "Template directory"
+
+msgid "模板目录不能以句点或空格结尾。"
+msgstr "The template directory name cannot end with a dot or a space."
 
 msgid "模糊"
 msgstr "Blur"
@@ -2012,6 +2050,9 @@ msgstr "Add or switch the character at the specified position"
 msgid "添加新行"
 msgstr "Add new line"
 
+msgid "添加新语句"
+msgstr "Add new statement"
+
 msgid "添加根节点"
 msgstr "Add root node"
 
@@ -2078,6 +2119,9 @@ msgstr "Game control"
 msgid "游戏目录"
 msgstr "Game directory"
 
+msgid "游戏目录不能以句点或空格结尾。"
+msgstr "The game directory name cannot end with a dot or a space."
+
 msgid "游戏简介"
 msgstr "Game description"
 
@@ -2101,6 +2145,9 @@ msgstr "Click Upgrade Template below to convert it to 4.7 format: fonts and asse
 
 msgid "点击或拖拽文件至此上传"
 msgstr "Click or drag file to this area to upload"
+
+msgid "点击编辑节点名称"
+msgstr "Click to edit the node name"
 
 msgid "点状电影滤镜"
 msgstr "Dot film filter"
@@ -2244,7 +2291,7 @@ msgid "移动到回收站失败"
 msgstr "Failed to move to Trash"
 
 msgid "移动图层"
-msgstr ""
+msgstr "Move layer"
 
 msgid "移除属性"
 msgstr "Remove property"
@@ -2394,7 +2441,7 @@ msgid "缩放（Ctrl + 滚轮）"
 msgstr "Zoom (Ctrl + Scroll)"
 
 msgid "缩放图层"
-msgstr ""
+msgstr "Scale layer"
 
 msgid "网格视图"
 msgstr "Grid view"
@@ -2483,6 +2530,9 @@ msgstr "Stage object control"
 msgid "舞台画面"
 msgstr "Stage"
 
+msgid "节点 {nextNodeId}"
+msgstr "Node {nextNodeId}"
+
 msgid "节点操作"
 msgstr "Node actions"
 
@@ -2562,7 +2612,7 @@ msgid "解锁名称"
 msgstr "Unlock name"
 
 msgid "解锁图层"
-msgstr ""
+msgstr "Unlock layer"
 
 msgid "解锁成就"
 msgstr "Unlock Achievement"
@@ -2646,10 +2696,10 @@ msgid "调整前景图片"
 msgstr "Resize foreground image"
 
 msgid "调整图层顺序"
-msgstr ""
+msgstr "Reorder layers"
 
 msgid "调整画布大小"
-msgstr ""
+msgstr "Resize canvas"
 
 msgid "调整背景图片"
 msgstr "Resize background image"
@@ -2773,6 +2823,9 @@ msgstr "Return value goes to"
 
 msgid "返回模板列表"
 msgstr "Back to Template List"
+
+msgid "返回项目列表"
+msgstr "Back to project list"
 
 msgid "进出场动画"
 msgstr "Entry and exit animation"
@@ -2910,13 +2963,13 @@ msgid "配置目录"
 msgstr "Config directory"
 
 msgid "重做"
-msgstr ""
+msgstr "Redo"
 
 msgid "重命名"
 msgstr "Rename"
 
 msgid "重命名图层"
-msgstr ""
+msgstr "Rename layer"
 
 msgid "重命名模板目录"
 msgstr "Rename template directory"
@@ -2925,7 +2978,7 @@ msgid "重命名游戏目录"
 msgstr "Rename game directory"
 
 msgid "重命名预设"
-msgstr ""
+msgstr "Rename preset"
 
 msgid "重置旋转"
 msgstr "Reset rotation"
@@ -2958,7 +3011,7 @@ msgid "鉴赏音乐"
 msgstr "Appreciation Music"
 
 msgid "锁定图层"
-msgstr ""
+msgstr "Lock layer"
 
 msgid "长效"
 msgstr "Long-lived"

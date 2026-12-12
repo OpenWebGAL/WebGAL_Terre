@@ -398,7 +398,7 @@ export function GameConfigDialog({
           <DialogTitle
             action={
               <DialogTrigger action="close">
-                <Button appearance="subtle" aria-label={t`关闭`} icon={<DismissIcon />} />
+                <Button appearance="subtle" aria-label={t({ message: '关闭', context: 'dismiss' })} icon={<DismissIcon />} />
               </DialogTrigger>
             }
           >

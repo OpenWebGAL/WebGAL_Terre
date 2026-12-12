@@ -39,7 +39,7 @@ export function LayerListPanel(props: ILayerListPanelProps) {
           onTabSelect={(_, data) => setShowHistory(data.value === 'history')}
         >
           <Tab value="layers">{t`图层`}</Tab>
-          <Tab value="history">{t`历史记录`}</Tab>
+          <Tab value="history">{t({ message: '历史记录', context: 'edit history' })}</Tab>
         </TabList>
         {!showHistory && (
           <div className={styles.toolbarRight}>

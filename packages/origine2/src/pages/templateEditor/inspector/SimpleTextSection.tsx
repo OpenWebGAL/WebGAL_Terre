@@ -214,7 +214,7 @@ export function SimpleTextSection({ model, onPatch }: ISimpleSectionProps) {
             <option value="500">500</option>
             <option value="600">600</option>
             <option value="700">700</option>
-            <option value="bold">bold</option>
+            <option value="bold">{t`加粗`}</option>
           </Select>
         </div>
       </InspectorRow>

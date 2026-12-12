@@ -4,6 +4,7 @@ import {commandType} from "webgal-parser/src/interface/sceneInterface";
 import stylesAs from "@/pages/editor/GraphicalEditor/components/addSentence.module.scss";
 import React, {useEffect, useRef, WheelEvent, WheelEventHandler} from "react";
 import {Down, Up} from "@icon-park/react";
+import {t} from "@lingui/macro";
 
 export default function AddNewSentenceLarge({onChoose}: { onChoose: (newSentence: string) => void }) {
   const isExpand = useValue(false);
@@ -61,17 +62,17 @@ export default function AddNewSentenceLarge({onChoose}: { onChoose: (newSentence
   };
 
   return <div className={stylesAs.addNewLargeWrapper}>
-    <div className={stylesAs.titleAdd}>添加新语句</div>
+    <div className={stylesAs.titleAdd}>{t`添加新语句`}</div>
     <div className={stylesAs.addNewLarge} ref={buttons}
       style={{flexWrap: isExpand.value ? 'wrap' : 'nowrap'}}>
       {addSentenceButtons}
     </div>
     <div className={stylesAs.expandAllButton} key={isExpand.value.toString()} onClick={checkExpand}>
       {!isExpand.value && <>
-        <Down theme="outline" size="24" fill="#005CAF" strokeWidth={3}/> 展开全部
+        <Down theme="outline" size="24" fill="#005CAF" strokeWidth={3}/> {t`展开全部`}
       </>}
       {isExpand.value && <>
-        <Up theme="outline" size="24" fill="#005CAF" strokeWidth={3}/> 收起全部
+        <Up theme="outline" size="24" fill="#005CAF" strokeWidth={3}/> {t`收起全部`}
       </>}
     </div>
   </div>;

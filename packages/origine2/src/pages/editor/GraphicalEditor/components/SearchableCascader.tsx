@@ -225,7 +225,7 @@ export default function SearchableCascader ({
                   }
                 }}
                 onText={t`启用`}
-                offText={t`关闭`}
+                offText={t`禁用`}
                 isChecked={isCascaderDelimitersCustomizable}
               />
             </CommonOptions>

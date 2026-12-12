@@ -28,7 +28,7 @@ export function InitialStateDrawer({ open, onOpenChange, json, onChange }: IInit
       <DrawerHeader>
         <DrawerHeaderTitle
           action={
-            <Button appearance="subtle" aria-label={t`关闭`} icon={<DismissIcon />} onClick={() => onOpenChange(false)} />
+            <Button appearance="subtle" aria-label={t({ message: '关闭', context: 'dismiss' })} icon={<DismissIcon />} onClick={() => onOpenChange(false)} />
           }
         >
           {t`预览初始状态`}
