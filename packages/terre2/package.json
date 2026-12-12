@@ -31,7 +31,6 @@
   "dependencies": {
     "@babel/traverse": "7.23.2",
     "@electron/asar": "^3.2.10",
-    "@fastify/static": "^7.0.1",
     "@nestjs/common": "^10.4.22",
     "@nestjs/core": "^10.4.22",
     "@nestjs/platform-express": "^10.4.22",
@@ -43,13 +42,13 @@
     "@types/image-size": "^0.7.0",
     "@webgal/editor-preview-protocol": "1.0.0",
     "@yao-pkg/pkg": "6.4.1",
-    "adm-zip": "^0.5.16",
+    "adm-zip": "^0.6.1",
     "archiver": "^7.0.1",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.0",
     "date-time-format-timezone": "^1.0.22",
-    "express": "^4.22.1",
-    "image-size": "^2.0.2",
+    "express": "^4.22.3",
+    "image-size": "^2.0.3",
     "intl": "^1.2.5",
     "intl-pluralrules": "^2.0.1",
     "open": "^8.4.0",
@@ -65,7 +64,7 @@
     "webgal-engine": "4.7.0-preview.2",
     "webgal-parser": "4.6.7",
     "webpack": "5.76.0",
-    "ws": "8.18.0"
+    "ws": "8.23.2"
   },
   "devDependencies": {
     "@nestjs/cli": "^10.4.9",

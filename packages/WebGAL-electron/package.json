@@ -11,9 +11,13 @@
     "build-universal": "electron-builder --universal",
     "build:arm64": "electron-builder --arm64"
   },
+  "resolutions": {
+    "**/@electron/rebuild/node-gyp": "^13.2.0",
+    "**/app-builder-lib/tar": "^8.1.7"
+  },
   "devDependencies": {
-    "electron": "^30.5.1",
-    "electron-builder": "^24.12.0"
+    "electron": "^42.11.18",
+    "electron-builder": "^26.18.1"
   },
   "build": {
     "productName": "WebGAL",

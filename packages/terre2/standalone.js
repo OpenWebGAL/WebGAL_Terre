@@ -51,6 +51,7 @@ module.exports = {
     new webpack.IgnorePlugin({
       checkResource(resource) {
         const lazyImports = [
+          '@fastify/static',
           '@nestjs/microservices',
           '@nestjs/microservices/microservices-module',
           '@nestjs/websockets/socket-module',

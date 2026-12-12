@@ -163,7 +163,7 @@ const createWindow = () => {
     });
 
     // 捕获渲染进程控制台信息
-    win.webContents.on('console-message', (event, level, message) => {
+    win.webContents.on('console-message', ({ message }) => {
         const logLevels = {
             '[silly]': log.silly,
             '[debug]': log.debug,
