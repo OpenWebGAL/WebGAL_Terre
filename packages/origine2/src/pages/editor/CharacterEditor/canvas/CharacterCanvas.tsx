@@ -7,6 +7,7 @@ import {
   resolveComponentScale,
 } from '../model/characterDocument';
 import { CanvasToolbar } from './CanvasToolbar';
+import { IPoint } from './gizmoTransform';
 import { findHitLayer, inferCanvasSize, INaturalSize, resolveLayerMetrics } from './hitTestLayer';
 import { LayerTransformGizmo } from './LayerTransformGizmo';
 import { useCanvasViewport } from './useCanvasViewport';
@@ -25,9 +26,11 @@ interface ICharacterCanvasProps {
   onUpdateLayer: (key: string, updater: (comp: ICharacterComponent) => ICharacterComponent) => void;
 }
 
+const DRAG_THRESHOLD_PX = 3;
+
 type DragState =
   | { kind: 'pan'; lastClientX: number; lastClientY: number }
-  | { kind: 'layer'; layerKey: string; startClientX: number; startClientY: number; startX: number; startY: number };
+  | { kind: 'layer'; layerKey: string; startClientX: number; startClientY: number; origin?: IPoint };
 
 /**
  * 左侧交互画布：画布尺寸、缩放控制、透明像素穿透选层与拖拽定位
@@ -101,15 +104,15 @@ export function CharacterCanvas(props: ICharacterCanvasProps) {
     });
     viewport.setPointerCapture(event.pointerId);
     if (hit) {
+      // 属性框在失焦时提交，必须先让当前图层收到输入，再切换选中项。
+      viewport.focus({ preventScroll: true });
+      if (hit.key !== selectedLayerKey) onSelectLayer(hit.key);
       markInteracted();
-      onSelectLayer(hit.key);
       dragRef.current = {
         kind: 'layer',
         layerKey: hit.key,
         startClientX: event.clientX,
         startClientY: event.clientY,
-        startX: hit.component.x ?? 0,
-        startY: hit.component.y ?? 0,
       };
       setDragKind('layer');
     } else {
@@ -120,16 +123,25 @@ export function CharacterCanvas(props: ICharacterCanvasProps) {
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
-    if (!drag) return;
+    if (!drag || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
     if (drag.kind === 'pan') {
       panBy(event.clientX - drag.lastClientX, event.clientY - drag.lastClientY);
       drag.lastClientX = event.clientX;
       drag.lastClientY = event.clientY;
       return;
     }
-    const dx = Math.round((event.clientX - drag.startClientX) / view.zoom);
-    const dy = Math.round((event.clientY - drag.startClientY) / view.zoom);
-    onUpdateLayer(drag.layerKey, (comp) => ({ ...comp, x: drag.startX + dx, y: drag.startY + dy }));
+    if (selectedLayer?.key !== drag.layerKey) return;
+    const dx = event.clientX - drag.startClientX;
+    const dy = event.clientY - drag.startClientY;
+    // 仅在起拖时过滤点击抖动，并用失焦提交后的坐标作为起点。
+    if (!drag.origin) {
+      if (Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) return;
+      const { x = 0, y = 0 } = selectedLayer.component;
+      drag.origin = { x, y };
+    }
+    const x = drag.origin.x + Math.round(dx / view.zoom);
+    const y = drag.origin.y + Math.round(dy / view.zoom);
+    onUpdateLayer(drag.layerKey, (comp) => ({ ...comp, x, y }));
   };
 
   const endDrag = () => {
@@ -152,6 +164,7 @@ export function CharacterCanvas(props: ICharacterCanvasProps) {
 
       <div
         ref={viewportRef}
+        tabIndex={-1}
         className={styles.viewport}
         style={{ cursor }}
         onPointerDown={handlePointerDown}
