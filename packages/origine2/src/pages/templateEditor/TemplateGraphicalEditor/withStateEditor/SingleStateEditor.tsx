@@ -6,7 +6,9 @@ import s from './singleStateEditor.module.scss';
 export function getStateNameMap(){
   return {
     'hover': t`鼠标悬浮样式`,
-    'active': t`鼠标按下样式`
+    'active': t`鼠标按下样式`,
+    'selected': t`选中样式`,
+    'disabled': t`禁用样式`,
   };
 }
 
