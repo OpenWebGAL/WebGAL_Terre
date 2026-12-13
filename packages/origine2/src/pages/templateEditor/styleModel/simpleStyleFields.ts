@@ -26,6 +26,7 @@ import {
   parseMaskFade,
   parsePx,
   parseShadow,
+  parseUrlValue,
   sanitizeNoViewportUnit,
   splitTopLevel,
   stripImportant,
@@ -364,10 +365,12 @@ const STYLE_UPDATERS: { [K in keyof SimpleStyleModel]-?: StyleUpdater<K> } = {
       };
     }
 
-    const imageUrl = value.imageUrl?.trim();
+    const rawImageUrl = value.imageUrl?.trim();
+    const imageUrl = rawImageUrl ? (parseUrlValue(rawImageUrl) ?? rawImageUrl).trim() : '';
     return {
       ...clearClip,
       background: null,
+      ...(hasBackdrop ? {} : { 'background-color': null }),
       'background-image': imageUrl ? formatUrlValue(imageUrl) : null,
       'background-size': sanitizeNoViewportUnit(value.size) ?? 'cover',
       'background-position': sanitizeNoViewportUnit(value.position) ?? 'center',

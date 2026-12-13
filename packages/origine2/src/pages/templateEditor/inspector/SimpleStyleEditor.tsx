@@ -85,6 +85,7 @@ export function SimpleStyleEditor({
       {showContainer && (
         <>
           <SimpleBackgroundSection
+            key={`${selector}:${state}`}
             model={model}
             templateDir={templateDir}
             scssPath={scssPath}

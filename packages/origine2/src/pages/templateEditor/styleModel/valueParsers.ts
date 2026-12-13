@@ -99,7 +99,8 @@ export function parseUrlValue(raw: string | undefined): string | undefined {
 }
 
 export function formatUrlValue(url: string): string {
-  const escaped = url.trim().replace(/"/g, '\\"');
+  const unwrapped = (parseUrlValue(url) ?? url).trim();
+  const escaped = unwrapped.replace(/"/g, '\\"');
   return `url("${escaped}")`;
 }
 
