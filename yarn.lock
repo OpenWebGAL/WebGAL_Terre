@@ -13688,10 +13688,10 @@ wcwidth@^1.0.1:
   dependencies:
     defaults "^1.0.3"
 
-webgal-engine@4.7.0:
-  version "4.7.0"
-  resolved "https://registry.yarnpkg.com/webgal-engine/-/webgal-engine-4.7.0.tgz#c1b8b4f1bd31bf12a18de29fb897edfb0fd666fb"
-  integrity sha512-i8KifG7hVeRpxp5WMFCLlXFI1BYYholBbDz1DYMQUw1psBhcoWhyz5CYHQMbrxkJwSNp4KOO86GHb0knu6VNdA==
+webgal-engine@4.7.1:
+  version "4.7.1"
+  resolved "https://registry.yarnpkg.com/webgal-engine/-/webgal-engine-4.7.1.tgz#d3fd6c0fd1cef1884be70f614ae2a0a5afa70852"
+  integrity sha512-W96sWuspEtZa3Tvr+fEf+YJy0ER/U6pVYLPK/k4Yg8V3lS2Gs7ZMIqsKCIEifCt0KBxt2aOJp2fo+pP14/W4eQ==
   dependencies:
     "@emotion/css" "^11.11.2"
     "@icon-park/react" "^1.4.2"
