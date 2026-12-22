@@ -211,20 +211,22 @@ const TransformableBox: React.FC<TransformableBoxProps> = ({
 
     try {
       const baseTransform = await EditorPreviewClient.queryBaseTransform();
+      if (!isSessionActive()) return true;
+      const needsBaseline = sentenceInfo.lineContent.startsWith('setTransform') &&
+        isTransformFromCurrent(sentenceInfo.lineSentence);
+      const transformBaselineRevision = needsBaseline ? createId() : undefined;
+      const synced = EditorPreviewClient.sendSyncScene({
+        scenePath: sentenceInfo.scenePath,
+        lineNumber: sentenceInfo.lineNumber,
+        lineCommandString: sentenceInfo.lineContent,
+        settleMode: 'immediate',
+        transformBaselineRevision,
+      });
+      // 未同步到当前行时，不能用预览中其他语句的变换和边界框。
+      if (!synced) return false;
+
       let inheritedTransform: Transform | undefined;
-      if (
-        sentenceInfo.lineContent.startsWith('setTransform') &&
-        isTransformFromCurrent(sentenceInfo.lineSentence)
-      ) {
-        const transformBaselineRevision = createId();
-        EditorPreviewClient.sendSyncScene({
-          scenePath: sentenceInfo.scenePath,
-          lineNumber: sentenceInfo.lineNumber,
-          lineCommandString: sentenceInfo.lineContent,
-          force: true,
-          settleMode: 'immediate',
-          transformBaselineRevision,
-        });
+      if (transformBaselineRevision) {
         const baseline = await EditorPreviewClient.queryTransformBaseline(
           target,
           transformBaselineRevision,
@@ -236,14 +238,6 @@ const TransformableBox: React.FC<TransformableBoxProps> = ({
           return false;
         }
         inheritedTransform = baseline.transform;
-      } else {
-        EditorPreviewClient.sendSyncScene({
-          scenePath: sentenceInfo.scenePath,
-          lineNumber: sentenceInfo.lineNumber,
-          lineCommandString: sentenceInfo.lineContent,
-          force: true,
-          settleMode: 'immediate',
-        });
       }
 
       const referenceBox = await EditorPreviewClient.queryReferenceBox(target);
@@ -300,7 +294,7 @@ const TransformableBox: React.FC<TransformableBoxProps> = ({
     setIsFrameCommitted(false);
     onBaselineChange?.(undefined);
     const capabilityState = EditorPreviewClient.getPreviewQueryCapabilityState();
-    if (capabilityState === 'unsupported') {
+    if (!useEditorStore.getState().isEnableLivePreview || capabilityState === 'unsupported') {
       fallbackToLegacy(transformObj);
       return;
     }

@@ -129,7 +129,7 @@ export function extractBackgroundGradientOrColor(decls: Record<string, string>):
       imageUrl = parseUrlValue(urlToken);
       const repeatToken = tokens.find((t) => /^(?:no-repeat|repeat-x|repeat-y|repeat|space|round)$/i.test(t));
       if (!repeat && repeatToken) repeat = repeatToken;
-      const slashToken = tokens.find((t) => t.includes('/'));
+      const slashToken = tokens.find((t) => t !== urlToken && t.includes('/'));
       if (slashToken) {
         const [posPart, sizePart] = slashToken.split('/');
         if (!position && posPart?.trim()) position = posPart.trim();
