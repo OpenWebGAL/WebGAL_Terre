@@ -100,7 +100,13 @@ ipcMain.handle('steam-unlock-achievement', async (event, achievementId) => {
     }
 });
 
-app.commandLine.appendSwitch("--in-process-gpu"); // 修复 steam overlay
+// 在 Electron 初始化前让 Steam 同时设置 GPU 和 DirectComposition 参数，避免 Windows 白屏。
+try {
+    Steamworks.electronEnableSteamOverlay();
+} catch (error) {
+    log.warn('Steam overlay could not be enabled', error);
+}
+
 app.commandLine.appendSwitch("--autoplay-policy", "no-user-gesture-required"); // 允许自动播放
 
 /**
@@ -113,12 +119,6 @@ Menu.setApplicationMenu(null);
  */
 app.whenReady().then(() => {
     createWindow()
-
-    try {
-        Steamworks.electronEnableSteamOverlay();
-    } catch (error) {
-        log.warn('Steam overlay could not be enabled', error);
-    }
 
     // 适配 Mac OS
     app.on('activate', () => {
